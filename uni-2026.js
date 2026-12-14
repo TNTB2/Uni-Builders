@@ -9,7 +9,7 @@ matchMedia('(min-width: 901px)').addEventListener('change',e=>{if(e.matches)clos
 document.querySelectorAll('[data-year]').forEach(el=>el.textContent=new Date().getFullYear());
 document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click',()=>{const select=document.querySelector('#project-service');if(select)select.value=a.dataset.service;}));
 const dialog=document.querySelector('#photo-dialog');let currentPhoto=0,lastPhotoTrigger;
-function showPhoto(index){currentPhoto=(index+uniPhotos.length)%uniPhotos.length;const photo=uniPhotos[currentPhoto],image=dialog.querySelector('[data-large-photo]');image.src=photo.src;image.alt=photo.description;dialog.querySelector('#photo-title').textContent=photo.title;dialog.querySelector('[data-photo-description]').textContent=photo.description;dialog.querySelector('[data-photo-count]').textContent=String(currentPhoto+1).padStart(2,'0')+' / '+uniPhotos.length;}
+function showPhoto(index){currentPhoto=(index+uniPhotos.length)%uniPhotos.length;const photo=uniPhotos[currentPhoto],image=dialog.querySelector('[data-large-photo]');image.src=photo.src;image.alt=photo.description;dialog.querySelector('#photo-title').textContent=photo.title;dialog.querySelector('[data-photo-description]').textContent=photo.description;}
 document.querySelectorAll('[data-photo]').forEach(b=>b.addEventListener('click',()=>{if(!dialog)return;lastPhotoTrigger=b;showPhoto(Number(b.dataset.photo));dialog.showModal();}));
 dialog?.querySelector('[data-close-photo]').addEventListener('click',()=>dialog.close());
 dialog?.querySelector('[data-prev-photo]').addEventListener('click',()=>showPhoto(currentPhoto-1));
