@@ -414,6 +414,7 @@
     const state = home.classList.toggle('blueprint');
     mode.setAttribute('aria-pressed', String(state));
   });
+  $('.enlarge-plan')?.addEventListener('click', () => $('#full-blueprint').showModal());
   const services = all('.service'),
     plates = all('#services .plate');
   services.forEach((s, i) => {

@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title>UniBuilders · Front perspective</title>
+<desc>Architectural illustration registered to the original dusk photograph, with a cantilevered balcony, recessed entry and single garage opening. Not to scale.</desc>
+<defs>
+  <radialGradient id="paper" cx=".65" cy=".41" r=".78">
+    <stop stop-color="#10435f"/><stop offset="1" stop-color="#061e34"/>
+  </radialGradient>
+  <linearGradient id="recess" x2="0" y2="1">
+    <stop stop-color="#031e34"/><stop offset=".35" stop-color="#0a2c46"/><stop offset="1" stop-color="#103950"/>
+  </linearGradient>
+  <linearGradient id="slab" x2=".05" y2="1">
+    <stop stop-color="#1a526b"/><stop offset="1" stop-color="#113c57"/>
+  </linearGradient>
+  <linearGradient id="glass" x1=".35" y1="0" x2=".7" y2="1">
+    <stop stop-color="#041e35"/><stop offset=".54" stop-color="#103954"/><stop offset="1" stop-color="#1a4d65"/>
+  </linearGradient>
+  <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+    <path stroke="#67c8ec" stroke-width=".48" opacity=".2" d="M20 0V80M40 0V80M60 0V80M0 20H80M0 40H80M0 60H80"/>
+    <path stroke="#69c9ef" stroke-width="1.1" opacity=".25" d="M0 80V0H80"/>
+    <path stroke="#a3eafc" stroke-width=".9" opacity=".52" d="M0 3V0H3M77 0H80V3M0 77V80H3M77 80H80V77"/>
+  </pattern>
+  <pattern id="bond" width="17" height="12" patternUnits="userSpaceOnUse">
+    <rect width="17" height="12" fill="#134661"/>
+    <path d="M0 0H17 M0 6H17 M0 12H17 M8.5 0V6 M0 6V12 M17 6V12" stroke="#9ad8eb" stroke-width=".53" opacity=".71"/>
+  </pattern>
+  <pattern id="brick-up" href="#bond" patternTransform="matrix(1 -.024 -.015 1 559 241)"/>
+  <pattern id="brick-down" href="#bond" patternTransform="matrix(1 .043 -.017 1 551 452)"/>
+  <pattern id="brick-side" href="#bond" patternTransform="matrix(.58 -.12 .054 1 1020 248)"/>
+  <pattern id="brick-return" href="#bond" patternTransform="matrix(.43 .105 .073 1 1061 455)"/>
+  <pattern id="cut" width="5.5" height="5.5" patternUnits="userSpaceOnUse" patternTransform="rotate(31)">
+    <path d="M0 0V6" stroke="#76cfe7" stroke-width="1.1" opacity=".55"/>
+  </pattern>
+  <pattern id="soffit" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(52)">
+    <rect width="8" height="8" fill="#0a2e47"/>
+    <path d="M0 0V8" stroke="#65b3cd" stroke-width=".95" opacity=".39"/>
+  </pattern>
+  <g id="tie" fill="#061f36" stroke="#b1eafa" stroke-width=".53">
+    <circle r="1.23"/>
+  </g>
+  <g id="lamp" stroke-width="1" stroke="#c8f8ff"><ellipse rx="5.2" ry="2.4"/><ellipse rx="2.6" ry="1.2" fill="#fff"/></g>
+  <g id="glass-mark" stroke="#81d3ed" stroke-width=".88" opacity=".62"><path d="M0 0l11 -13m-7 16 16 -19m-10 19 8 -9"/></g>
+  <g id="tick" stroke="#7eeaff" stroke-width="1.3"><path d="M-4 5 4 -5"/></g>
+  <g id="axis" stroke="#6ee6ff" stroke-width=".85">
+    <circle r="5.6"/><path d="M-10 0H10M0 -10V10"/>
+  </g>
+</defs>
+<rect fill="url(#paper)" width="1280" height="720"/>
+<rect fill="url(#grid)" width="1280" height="720"/>
+
+<!-- Projection lines and witnesses follow the actual camera perspective. -->
+<g stroke="#6acfea" stroke-width=".73" opacity=".63">
+  <path d="M72 201 327 185M65 449 397 445 M40 599 437 608 M196 136 1176 82.5 M278 181 1158 137 M268 376 1203 362 M247 427.8 1203 421.4 M562 612 1201 634.5"/>
+  <path d="M125 165 86 478 M134 633 154 446 M337 57 302 473 M1112 48 1123 196 M1132 326 1145 472 M1084 410 1108 683 M687 667 695 431"/>
+  <path d="M512 78 502 664M640 57 631 671 M1015 670 1002 434" stroke-dasharray="14 5 2 5" opacity=".74"/>
+  <path d="M137 189 362 177 M330 129 285 632 M1118 139 1036 252 M1040 464 1170 408 M311 376 288 664" stroke-dasharray="4 5" opacity=".4"/>
+</g>
+<g stroke="#e3faff" stroke-width="1.4">
+  <!-- Apron, entrance step and driveway edge. -->
+  <path d="M0 607 139 602 386 606 435 599 545 601 545 608 671 616 691 617 1012 628 1071 633 1104 640 1191 666 1280 720"/>
+  <path d="M1104 640 1191 666 1280 720M659 624 593 720" stroke="#8bcee6" stroke-width="1.05"/>
+  <path d="M375 610 436 599 545 601 545 608 659 624 633 634 503 625Z" fill="#12405a"/>
+  <path d="m375 610 1 3 127 15 130 9 26 -10v-3M503 625v3M633 634v3" stroke-width=".76"/>
+  <!-- Brick flank, column and head surrounding the one garage opening. -->
+  <path d="M1060 453 1091 441 1104 640 1071 633Z" fill="url(#brick-return)"/>
+  <path d="M1060 453 1091 441 1092.5 461 1061 473Z" fill="#041b32" opacity=".6" stroke="none"/>
+  <path d="M671 426 1054 424 1061 456 1071 633 1012 628 1004 469 692 467 691 617 671 616Z" fill="url(#slab)"/>
+  <path d="M672 454 672 467 692 467 M1004 469 1062 470M1039 431 1041 456 1060 456M824 433 825 468M1005 433 1006 468" stroke="#86c3d8" stroke-width=".75"/>
+  <path d="M672 432 1038 431 1039 437 673 438 M1004 469 1014 470 1023 628 1012 628" fill="url(#cut)" stroke="none"/>
+  <use href="#tie" x="709" y="450"/><use href="#tie" x="765" y="450"/><use href="#tie" x="831" y="450.4"/><use href="#tie" x="891" y="450.8"/><use href="#tie" x="957" y="451"/>
+  <g id="garage">
+    <path d="M692 467 1004 469 1012 628 691 617Z" fill="url(#recess)" stroke-width="2"/>
+    <path d="M692 467 699 473 698 613 691 617M699 473 998 475 1004 469M998 475 1005 623 1012 628M698 613 1005 623" stroke-width=".85"/>
+    <path d="M699 473 998 475 999 483 699 480Z" fill="url(#cut)" stroke="none"/>
+    <path d="M699 501 999.2 505M698.6 529 1000.7 534M698.4 557 1002.1 564M698.2 585 1003.6 593" stroke="#a7d9ed" stroke-width="1.06"/>
+    <path d="M699 503 999 507 M699 531 1001 536 M698 559 1002 566 M698 587 1004 595" stroke="#74c2de" stroke-width=".53"/>
+    <path d="M705 611 999 620" stroke="#6ed4ed" stroke-width=".65"/>
+  </g>
+  <!-- The left wing is a solid rendered wall with a single narrow recessed window. -->
+  <path d="M155 447 445 443 436 599 386 606 139 602Z" fill="url(#recess)"/>
+  <path d="M155 448 445 446 444 461 177 461 158 602 139 602Z" fill="url(#cut)" stroke="none"/>
+  <path d="M185 457 216 457 206 578 174 578Z" fill="url(#glass)"/>
+  <path d="M189 461 212 461 202 574 178 574ZM180 514.5 211 515 211 518 180 518Z" stroke-width=".85"/>
+  <use href="#glass-mark" x="190" y="488"/>
+  <path d="M386 606 397 446 445 443 436 599Z" fill="#092c45" stroke-width=".9"/>
+  <!-- Entry, glazed transom and long vertical pull. -->
+  <path d="M444 440 551 441 545 601 436 599Z" fill="#062035"/>
+  <path d="M448 444 547 445 546 473 447 473Z" fill="url(#glass)" stroke-width=".9"/>
+  <path d="M445 476 545 477 541 598 440 595ZM506 476 501 596" stroke-width=".97"/>
+  <path d="M497 506 499 506 497 542 495 542Z" fill="#cef5ff" stroke-width=".8"/>
+  <use href="#glass-mark" x="463" y="466"/>
+  <path d="M551 431 672 431 671 616 545 608Z" fill="url(#brick-down)"/>
+  <path d="M551 431 672 431 671 458 550 459Z" fill="#031f35" opacity=".45" stroke="none"/>
+  <!-- Left stepped roof, glazing and balcony. -->
+  <path d="M179 254 442 244 449 279 443 412 164 415Z" fill="url(#recess)"/>
+  <path d="M237 250 438 246 437 281 234 284Z" fill="url(#slab)" stroke-width="1"/>
+  <use href="#tie" x="282" y="269"/><use href="#tie" x="361" y="267"/>
+  <path d="M263 284 423 281 416 399 254 401Z" fill="url(#glass)"/>
+  <path d="M271 291 417 288 411 397 261 399ZM277 291 267 399M345 290 337 399M350 290 342 399" stroke-width="1"/>
+  <use href="#glass-mark" x="285" y="337"/><use href="#glass-mark" x="356" y="335"/>
+  <path d="M118 235 327 229 325 249 179 263Z" fill="url(#soffit)"/>
+  <path d="M161 236 191 251 323 249 M191 251V261" stroke-width=".8"/>
+  <use href="#lamp" x="208" y="238"/>
+  <path d="M123 193 327 185 324 229 118 235Z" fill="url(#slab)" stroke-width="1.88"/>
+  <path d="M205 190 201 233" stroke-width=".63" stroke="#99d5ea"/>
+  <path d="M95 401 312 400 395 424 395 446 90 445Z" fill="url(#slab)"/>
+  <path d="M90 445 395 446 397 455 154 454Z" fill="url(#soffit)" stroke-width="1"/>
+  <path d="M165 401 160 445M272 401 269 446" stroke-width=".52" stroke="#97d5e7"/>
+  <use href="#tie" x="113" y="424"/><use href="#tie" x="162" y="424"/><use href="#tie" x="204" y="424"/><use href="#tie" x="258" y="424"/><use href="#tie" x="305" y="424"/>
+  <g stroke-width=".8">
+    <path d="M110 401 116 356 311 353M116 356 169 373M174 357 169 401 M242 355 238 401 M307 355 303 400" stroke-width="2.1"/>
+    <path d="M115 366 310 363M113.5 375 309 372M112.5 384 309 382M111 393 308 391M115 366 168 380M114 375 168 387M113 384 168 395M141 401 145 365" stroke="#aeecff"/>
+  </g>
+  <!-- Projecting upper volume. -->
+  <path d="M1013 201 1073 179 1087 365 1018 368Z" fill="url(#brick-side)"/>
+  <path d="M1013 201 1074 179 1077 221 1020 255Z" stroke="none" fill="#001b33" opacity=".6"/>
+  <path d="M441 233 1018 208 1024 366 433 375Z" fill="url(#recess)"/>
+  <path d="M454 261 559 259 555 373 451 373Z" fill="url(#glass)"/>
+  <path d="M458 264 555 262 552 370 455 371ZM452 313 558 310 558 315 452 317Z" stroke-width=".85"/>
+  <use href="#glass-mark" x="473" y="297"/>
+  <path d="M559 239 678 237 676 371 554 373Z" fill="url(#brick-up)"/>
+  <path d="M678 237 1018 224 1021 261 678 275Z" fill="url(#slab)"/>
+  <path d="M773 234 774 271 M931 228 932 265 M1013 225 1014 238" stroke-width=".65" stroke="#96c7dd"/>
+  <use href="#tie" x="704" y="259"/><use href="#tie" x="758" y="257"/><use href="#tie" x="820" y="255"/><use href="#tie" x="874" y="253"/><use href="#tie" x="931" y="251"/><use href="#tie" x="987" y="249"/>
+  <path d="M678 275 995 262 999 367 676 371Z" fill="url(#glass)" stroke-width="1.74"/>
+  <g stroke-width=".97">
+    <path d="M683 281 989 268 993 362 682 366Z"/>
+    <path d="M753 278 760 277 761 365 754 365Z M838 274 845 274 847 364 840 364Z M932 270 939 270 942 363 935 363Z" fill="#08263e"/>
+    <path d="M937 309 991 307 991 311 937 313ZM939 354 993 352" fill="#09283e"/>
+    <path d="M687 287 749 285 M767 284 834 281M851 280 926 277M945 276 984 274" stroke-width=".62" stroke="#9cd2e3"/>
+    <use href="#glass-mark" x="704" y="311"/><use href="#glass-mark" x="790" y="303"/><use href="#glass-mark" x="877" y="302"/><use href="#glass-mark" x="952" y="298"/>
+  </g>
+  <path d="M995 262 1021 261 1024 366 999 367Z" fill="url(#slab)" stroke-width=".96"/>
+  <path d="M996 263 1004 262 1008 366 999 367Z" fill="url(#cut)" stroke="none"/>
+  <!-- Soffit returns and light positions are taken from the photograph. -->
+  <path d="M328 178 1118 139 1034 241 1019 248 1018 225 678 237 558 240 440 246 397 247 351 248Z" fill="url(#soffit)"/>
+  <path d="M1085 141 1021 225 1018 225M1021 225 1023 246M351 179 405 222 398 247 M403 222 402 247 M530 184 561 240 M864 217 862 230" stroke-width=".9" stroke="#83b8cb"/>
+  <g stroke-width=".82">
+    <path d="M351 184 404 219 402 228 345 192Z" fill="url(#slab)"/>
+    <path d="M383 226 402 226 392 375 374 375Z" fill="url(#slab)"/>
+    <path d="M392 226 386 375" stroke="#90cde3"/>
+  </g>
+  <use href="#lamp" x="347" y="234"/><use href="#lamp" x="475" y="214"/><use href="#lamp" x="624" y="209"/><use href="#lamp" x="791" y="202"/><use href="#lamp" x="973" y="191"/>
+  <path d="M326 178 350 177 335 376 308 400Z" fill="url(#slab)"/>
+  <path d="M342 177 325 383 335 376 350 177Z" fill="url(#cut)" stroke-width=".94"/>
+  <path d="M516 177 529 176 522 373 508 373Z M636 169 648 168 644 372 632 372Z" fill="#0c314b"/>
+  <path d="M524 178 517 373M644 169 640 371" stroke="#8dd7eb" stroke-width=".8"/>
+  <path d="M331 129 1115 86 1118 139 326 178Z" fill="url(#slab)" stroke-width="2.2"/>
+  <path d="M328 174 1117 134M500 120 497 170M675 110 675 161M852 100 854 152M1032 91 1034 143" stroke="#93d6e8" stroke-width=".7"/>
+  <path d="M332 143 1116 102" stroke="#6aacc6" stroke-width=".52"/>
+  <use href="#tie" x="387" y="151"/><use href="#tie" x="490" y="146"/><use href="#tie" x="596" y="140"/><use href="#tie" x="712" y="134"/><use href="#tie" x="850" y="127"/><use href="#tie" x="951" y="122"/><use href="#tie" x="1102" y="114"/>
+  <!-- Balcony cables, return rails and stanchions are in front of the glazing. -->
+  <g stroke="#bceefd" stroke-width=".78">
+    <path d="M341 332 1115 315M341 343 1116 327M340 354 1116 339M339 365 1117 351"/>
+    <path d="M341 332 381 355M341 343 381 360M340 354 381 365M339 365 381 371M1115 315 1041 365M1116 327 1054 365M1116 339 1071 365M1117 351 1092 365"/>
+    <path d="M340 321 382 351 381 375 M359 335 358 375 M1114 303 1040 365 M1087 326 1088 365 M1065 344 1066 365" stroke-width="1.65"/>
+    <path d="M340 321 1114 303" stroke="#f3fdff" stroke-width="2.85"/>
+    <path d="M340 321 337 376 M416 319 414 375 M495 317 493.5 374 M576 316 575 373 M657 314 657 371 M741 312 742 370 M829 310 830 368 M920 307.5 922 367 M1016 305 1019 366 M1114 303 1117 365" stroke-width="2.45" stroke="#e9fbff"/>
+    <path d="M334 374h7m69 -1h7m73 -1h7m74 -1h7m75 -1h7m78 -1h7m81 -1.5h7m85 -1h7m90 -1h7m91 -1h7" stroke-width="1.75"/>
+  </g>
+  <!-- Main balcony slab, recessed beam and two steel columns. -->
+  <path d="M308 427 1141 422 1060 456 1039 456 1038 432 673 433 672 455 654 455 634 432 568 432 568 455 550 454 515 438 396 433 395 446Z" fill="url(#soffit)"/>
+  <path d="M568 432 568 455 514 430Z M654 455 634 432 673 433 672 455Z" fill="url(#slab)" stroke-width="1.15"/>
+  <path d="M1038 432 1050 426 1140 422 M1059 455 1058 436 1038 432 M550 454 517 439 M395 433 567 432" stroke-width=".8"/>
+  <path d="M504 431 517 431 509 626 495 625Z M629 430 641 430 638 635 625 634Z" fill="#123d58" stroke-width="1.5"/>
+  <path d="M513 432 505 626 509 626 517 431Z M637 430 634 635 638 635 641 430Z" fill="#06233e" stroke-width=".74"/>
+  <path d="M311 376 1137 364 1141 422 308 427Z" stroke-width="2.04" fill="url(#slab)"/>
+  <path d="M483 373 481 426 M665 371 665 425M859 368 860 424M1076 365 1079 422 M308 424 1141 419" stroke="#85c4dc" stroke-width=".75"/>
+  <use href="#tie" x="322" y="413"/><use href="#tie" x="362" y="412"/><use href="#tie" x="421" y="412"/><use href="#tie" x="481" y="412"/><use href="#tie" x="542" y="411"/><use href="#tie" x="602" y="411"/><use href="#tie" x="665" y="410"/><use href="#tie" x="728" y="410"/><use href="#tie" x="793" y="409"/><use href="#tie" x="859" y="408"/><use href="#tie" x="927" y="408"/><use href="#tie" x="1001" y="407"/><use href="#tie" x="1078" y="406"/><use href="#tie" x="1124" y="406"/>
+  <use href="#tie" x="326" y="383"/><use href="#tie" x="364" y="383"/><use href="#tie" x="423" y="382"/><use href="#tie" x="483" y="381"/><use href="#tie" x="544" y="380"/><use href="#tie" x="604" y="380"/><use href="#tie" x="665" y="379"/><use href="#tie" x="727" y="378"/><use href="#tie" x="792" y="377"/><use href="#tie" x="859" y="376"/><use href="#tie" x="925" y="375"/><use href="#tie" x="999" y="374"/><use href="#tie" x="1076" y="373"/><use href="#tie" x="1122" y="373"/>
+</g>
+<!-- Unnumbered projection marks. No real-world measurements are inferred. -->
+<g stroke="#68daf8" stroke-width=".93">
+ <path d="M317 108 1128 63 M1123 86 1193 82M1127 139 1196 135 M1180 72 1214 655 M1148 365 1211 363 M1149 422 1214 421.5 M1108 641 1225 645 M1023 628 1030 688 M687 663 1044 676M578 688 1155 711"/>
+ <path d="M80 174 49 612M64 192 121 193 M46 401H93 M39 445H90 M35 602H138M287 140 265 458M265 152 329 149" opacity=".7"/>
+ <path d="M1069 300 1201 300M1007 469 1208 469M570 633 1169 642" stroke-dasharray="11 5 2 5" opacity=".68"/>
+ <path d="M1135 96 1155 96 1161 130 1140 130" opacity=".36" stroke-dasharray="2 5"/>
+ <use href="#tick" x="335" y="107"/><use href="#tick" x="1113" y="64"/>
+ <use href="#tick" x="1180.6" y="82"/><use href="#tick" x="1183.8" y="135.5"/>
+ <use href="#tick" x="1197.3" y="363.5"/><use href="#tick" x="1200.8" y="421.5"/><use href="#tick" x="1213" y="645"/>
+ <use href="#tick" x="690" y="663"/><use href="#tick" x="1029" y="675.4"/>
+ <use href="#tick" x="79" y="192"/><use href="#tick" x="64" y="401"/><use href="#tick" x="61" y="445"/><use href="#tick" x="50" y="602"/>
+ <use href="#axis" x="511.7" y="97"/><use href="#axis" x="639.5" y="90"/><use href="#axis" x="1169" y="300"/><use href="#axis" x="1169" y="469"/>
+</g>
+</svg>

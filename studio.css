@@ -546,8 +546,7 @@ main:focus {
 .backdrop:after,
 .backdrop:before,
 .drawing,
-.elevation,
-.drawing:before {
+.elevation {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -587,10 +586,9 @@ main:focus {
 }
 .drawing {
   clip-path: inset(0 0 0 100%);
-  background: #0b3147e8;
+  background: #092940;
   transition: clip-path 1.05s var(--ease);
 }
-.drawing:before,
 .process:before {
   content: '';
   background-image:
@@ -599,22 +597,6 @@ main:focus {
 }
 .blueprint .drawing {
   clip-path: inset(0);
-}
-.elevation {
-  stroke: #e9fcff;
-  stroke-width: 1.6;
-}
-.elevation .fine {
-  stroke-width: 0.65;
-  opacity: 0.54;
-}
-.elevation .handrail {
-  stroke-width: 1;
-}
-.elevation .datum {
-  stroke: #55dff9;
-  stroke-width: 1;
-  stroke-dasharray: 8 3;
 }
 .hero h1 {
   font-size: clamp(74px, min(7.9vw, 13.1svh), 174px);
@@ -651,7 +633,9 @@ main:focus {
   height: 17px;
   stroke-width: 2;
 }
-.mode {
+.blueprint-tools {
+  display: flex;
+  align-items: center;
   position: absolute;
   right: var(--edge);
   bottom: calc(var(--rail) + 4.4svh);
@@ -661,10 +645,93 @@ main:focus {
   padding: 10px 0;
   text-shadow: 0 1px 5px #091823;
 }
-.hero-shell .mode {
+.hero-shell .blueprint-tools {
   right: 0;
   bottom: auto;
   top: calc(50% + (100dvh - var(--mast) - var(--rail)) / 2 - 4svh - 44px);
+}
+.mode {
+  font-size: inherit;
+  gap: inherit;
+  text-shadow: inherit;
+}
+.enlarge-plan {
+  display: none;
+  position: absolute;
+  right: calc(100% + 10px);
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  background: #061e30de;
+  border: 1px solid #9edff36b;
+  border-radius: 3px;
+}
+.blueprint .enlarge-plan {
+  display: grid;
+}
+.enlarge-plan:hover {
+  color: var(--blue);
+  border-color: currentColor;
+}
+#full-blueprint {
+  width: 100%;
+  height: 100dvh;
+  background: #061f33;
+}
+#full-blueprint[open] {
+  display: grid;
+  place-items: center;
+}
+#full-blueprint img {
+  width: 100%;
+  height: 100dvh;
+  object-fit: contain;
+}
+#full-blueprint .close {
+  position: absolute;
+  right: clamp(12px, 2.5vw, 46px);
+  top: clamp(12px, 2.5vw, 46px);
+  background: #061f33;
+}
+#full-blueprint .close:hover {
+  color: var(--blue);
+}
+.plan-caption {
+  position: absolute;
+  bottom: 2vh;
+  left: 2.5vw;
+  font-size: clamp(11px, 0.83vw, 16px);
+  color: #bfd9e5;
+  background: #061f33dc;
+  padding: 6px 12px;
+}
+.plan-caption span {
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 730;
+  margin-right: 1.5em;
+}
+@media (max-width: 650px) and (orientation: portrait) {
+  .plan-caption {
+    bottom: 6vh;
+  }
+  .plan-caption span {
+    display: block;
+    margin-bottom: 6px;
+  }
+}
+@media (max-height: 540px) {
+  .plan-caption {
+    display: none;
+  }
+}
+@media (min-width: 761px) and (orientation: landscape) {
+  #home.blueprint .backdrop:after {
+    background:
+      linear-gradient(90deg, #03111eec 0%, #03111ece 26%, #051b2e90 43%, #051b2e00 66%),
+      linear-gradient(0deg, #041624dc, transparent 36%, transparent 74%, #0416248a);
+  }
 }
 .switch {
   width: 36px;
@@ -1792,7 +1859,7 @@ dialog[open] {
       #081d2b 54%
     );
   }
-  .hero-shell .mode {
+  .hero-shell .blueprint-tools {
     top: 1vh;
     right: 0;
     bottom: auto;
@@ -2217,7 +2284,7 @@ dialog[open] {
     display: block;
     padding: 0;
   }
-  .hero-shell .mode {
+  .hero-shell .blueprint-tools {
     top: auto;
     bottom: 0;
   }
@@ -2580,7 +2647,7 @@ dialog[open] {
     max-width: 68%;
     font-size: 13px;
   }
-  .hero-shell .mode {
+  .hero-shell .blueprint-tools {
     font-size: 11px;
     padding: 8px;
   }
@@ -2856,5 +2923,17 @@ dialog[open] {
   }
   .location-grid .line-link {
     margin-top: 4px;
+  }
+}
+/* Include the full height of the control in its touch target. */
+.blueprint-tools .mode::before {
+  content: '';
+  position: absolute;
+  inset: -3px 0;
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  .blueprint-tools .enlarge-plan {
+    right: 0;
+    bottom: calc(100% + 6px);
   }
 }
