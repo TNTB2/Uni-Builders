@@ -4362,3 +4362,411 @@ dialog[open] {
     row-gap: 2px;
   }
 }
+
+/* Each level is positioned by the same scroll sample as the panel, without transition lag. */
+#process .axon-layer {
+  transition: none;
+}
+.axon .edge-trace {
+  stroke: #89f4ff;
+  stroke-width: 2.4;
+  stroke-dasharray: 0.24 1.1;
+  stroke-dashoffset: 0.24;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero.scrolling:not(.blueprint) .drawing::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--reveal, 100%);
+    width: 16px;
+    border-left: 1px solid #91f1ff;
+    background: linear-gradient(90deg, #5adafa42, transparent);
+  }
+}
+
+/* Give phone layouts more room between related groups as the screen grows.
+   Leave the compact layout in place when either dimension is constrained. */
+@media screen and (max-width: 760px) {
+  .legal-content :is(ol, ul) {
+    padding-inline-start: 1.25em;
+  }
+  .legal-content li::marker {
+    color: var(--key);
+  }
+  .legal-content h2 {
+    text-wrap: balance;
+    border-top: 1px solid var(--line);
+    padding-top: 1em;
+  }
+}
+@media screen and (orientation: portrait) and (min-width: 390px) and (max-width: 520px) {
+  .credit {
+    column-gap: 8px;
+  }
+  .credit > span:first-child {
+    flex-basis: auto;
+  }
+}
+@media screen and (orientation: portrait) and (min-width: 350px) and (max-width: 439px) and (min-height: 640px),
+  screen and (orientation: portrait) and (min-width: 440px) and (max-width: 900px) and (min-height: 990px) {
+  .hero-shell {
+    padding-bottom: clamp(10px, 2.4svh, 26px);
+  }
+  #thanks h1 {
+    font-size: min(11vw, 8svh, 80px);
+  }
+  #thanks .intro a {
+    white-space: nowrap;
+  }
+  .hero .intro {
+    text-wrap: pretty;
+    font-size: clamp(15px, 3.95vw, 19px);
+  }
+  .hero .duo,
+  .service-page .duo {
+    margin-top: clamp(18px, 3.4svh, 36px);
+  }
+  :is(.service-page, .faq-page) .faq-grid {
+    gap: clamp(24px, 4.4svh, 54px);
+  }
+  .faq summary,
+  .service-page .intro {
+    text-wrap: balance;
+  }
+  :is(.service-page, .faq-page) .faq summary {
+    font-size: clamp(15px, 4.1vw, 19px);
+    padding-block: clamp(11px, 4svh - 14px, 26px);
+  }
+  .faq-page .faq-topic-links a {
+    padding-block: clamp(10px, 4svh - 16px, 23px);
+  }
+  .service-page .service-layout {
+    gap: clamp(20px, 4.5svh, 56px);
+  }
+  .home-page .faq-grid {
+    gap: clamp(14px, 3svh, 40px);
+  }
+}
+@media screen and (orientation: portrait) and (min-width: 360px) and (max-width: 439px) and (min-height: 768px),
+  screen and (orientation: portrait) and (min-width: 440px) and (max-width: 900px) and (min-height: 990px) {
+  .hero .kicker {
+    font-size: clamp(10px, 2.65vw, 13px);
+    margin-bottom: 2.1svh;
+  }
+  .service-page .service-layout .project-window {
+    height: clamp(196px, min(28svh, 62vw), 430px);
+  }
+  .scope-grid {
+    gap: clamp(16px, 13svh - 86px, 38px);
+  }
+  .scope-grid h2:nth-of-type(2) {
+    margin-top: clamp(16px, 10svh - 64px, 36px);
+  }
+  .scope-grid aside ul li {
+    padding-block: clamp(4px, 4svh - 27px, 13px);
+  }
+  .location-grid .kicker {
+    margin-bottom: 15px;
+  }
+  .location-grid .intro,
+  .location-grid .line-link {
+    margin-top: 1.9svh;
+  }
+  .location-grid .area-list {
+    margin-top: 2.25svh;
+    padding-top: 2.25svh;
+    row-gap: 1.2svh;
+  }
+  .location-grid {
+    gap: 2.5svh;
+  }
+  .home-page .service-layout {
+    gap: clamp(24px, 12svh - 70px, 46px);
+  }
+  .process-grid {
+    gap: clamp(10px, 9svh - 58px, 32px);
+  }
+  .process .steps {
+    margin-top: clamp(18px, 9svh - 52px, 38px);
+  }
+  .process .steps li {
+    padding-bottom: clamp(12px, 4svh - 19px, 21px);
+  }
+  .contact-grid,
+  .contact-shell {
+    gap: clamp(16px, 10svh - 58px, 42px);
+  }
+  .quote-form {
+    row-gap: clamp(10px, 6svh - 35px, 24px);
+  }
+  .contact .visit {
+    margin-top: clamp(4px, 3svh - 17px, 12px);
+  }
+}
+@media screen and (orientation: portrait) and (min-width: 390px) and (max-width: 439px) and (min-height: 820px),
+  screen and (orientation: portrait) and (min-width: 440px) and (max-width: 900px) and (min-height: 990px) {
+  .service .duo {
+    margin-block: 10px 18px;
+  }
+  .home-page .faq summary {
+    padding-block: clamp(13px, 4svh - 19px, 23px);
+  }
+  .faq-page .faq-topic-links a,
+  :is(.service-page, .faq-page, .home-page) .faq details p {
+    font-size: clamp(16px, 2vw, 18px);
+  }
+  .service-page .service-layout .intro {
+    font-size: clamp(16px, 2.25vw, 19px);
+  }
+}
+@media screen and (orientation: portrait) and (min-width: 410px) and (max-width: 439px) and (min-height: 870px),
+  screen and (orientation: portrait) and (min-width: 440px) and (max-width: 900px) and (min-height: 990px) {
+  .scope-grid aside ul li,
+  .process .steps p {
+    font-size: clamp(14px, 2vw, 16px);
+  }
+  .scope-grid p:not(.kicker),
+  .scope-grid aside > p:not(.kicker) {
+    font-size: clamp(15px, 2vw, 17px);
+  }
+  .home-page .service-layout .choices {
+    margin-top: 3svh;
+  }
+  .contact .quote-form textarea {
+    height: clamp(82px, 10svh, 120px);
+  }
+}
+@media screen and (orientation: portrait) and (min-width: 370px) and (max-width: 439px) and (min-height: 660px) and (max-height: 735px) {
+  .home-page .service-layout {
+    gap: 22px;
+  }
+  .process-grid {
+    gap: 8px;
+  }
+  .contact-shell,
+  .contact-grid {
+    gap: 14px;
+  }
+}
+/* Keep the image and map clear of the controls on short tablets. */
+@media screen and (orientation: portrait) and (min-width: 420px) and (max-width: 1023px) and (min-height: 806px) and (max-height: 910px) {
+  .home-page .service-layout .project-window {
+    height: min(23svh, 100svh - 663px);
+  }
+}
+@media screen and (orientation: portrait) and (min-width: 761px) and (max-width: 1023px) and (max-height: 820px) {
+  .location-grid {
+    grid-template-rows: auto minmax(190px, 1fr);
+  }
+}
+
+/* Squarer landscape tablets sit between the phone and desktop columns. */
+@media screen and (orientation: landscape) and (min-height: 611px) and (max-width: 760px) {
+  .contact-grid {
+    grid-template-columns: 36% 60% !important;
+  }
+  .contact h2,
+  .location-grid h2 {
+    font-size: 34px;
+  }
+  .location-grid {
+    grid-template-rows: auto minmax(165px, 1fr);
+    gap: 9px;
+  }
+  .location-grid .area-list {
+    margin-top: 10px;
+    padding-top: 10px;
+    row-gap: 5px;
+  }
+  .location-grid .line-link {
+    margin-top: 6px;
+  }
+  .location-visual {
+    contain: size;
+  }
+  .home-page .faq-grid {
+    gap: 12px;
+  }
+  .home-page .faq-grid .copy {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+  .home-page .faq-grid .copy .kicker {
+    grid-column: 1/-1;
+    margin-bottom: 6px;
+  }
+  .steps p {
+    max-width: none;
+  }
+  .service-intro h1 {
+    font-size: 46px;
+  }
+  .service-layout .project-window,
+  .home-page .service-layout .project-window {
+    height: clamp(95px, 90svh - 470px, 155px);
+  }
+  .service summary,
+  .faq-topic-links a {
+    padding-block: 9px;
+  }
+  .service summary {
+    font-size: 22px;
+  }
+  .home-page .service-layout h2 {
+    font-size: 36px;
+  }
+}
+@media screen and (orientation: landscape) and (min-height: 611px) and (max-height: 790px) and (min-width: 761px) and (max-width: 1023px) {
+  .location-grid h2 {
+    font-size: 4.35vw;
+  }
+  .location-grid .area-list {
+    margin-top: 2svh;
+    padding-top: 2svh;
+  }
+}
+@media screen and (orientation: landscape) and (min-height: 611px) and (max-height: 640px) and (min-width: 761px) and (max-width: 850px) {
+  .process .steps li {
+    padding-bottom: 8px;
+  }
+}
+
+/* Keep the original photos and apply the same tonal treatment from thumbnail to detail. */
+:where(.facade > img, .plate img, .project-print, .study-photo, .thumbs img, [data-large-photo]) {
+  filter: var(--print-tone, contrast(1.055) saturate(0.95) brightness(1.035));
+}
+img[src$='/Home2.jpg'] {
+  --print-tone: contrast(1.1) saturate(1.12) brightness(1.07);
+}
+img[src$='/Home1.jpg'] {
+  --print-tone: contrast(1.1) saturate(1.09) brightness(1.035);
+}
+img[src$='/Home-DiningArea.jpg'] {
+  --print-tone: contrast(1.035) saturate(0.91) brightness(1.025);
+}
+img[src$='/Home-Matt_KitchenZink.jpg'],
+img[src*='uni-builders/Kitchen'] {
+  --print-tone: brightness(1.08) contrast(1.06) saturate(0.94);
+}
+.plate img[src$='/Home1.jpg'],
+.project-cover img[src$='/Home1.jpg'] {
+  object-position: 32% 48%;
+  scale: 1.085;
+  transform-origin: 12% 52%;
+}
+.plate:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 43%, transparent 57%, #061f3338),
+    linear-gradient(150deg, #ffda990e, transparent 45%, #052c4217);
+  pointer-events: none;
+}
+.gallery-position {
+  font-size: clamp(13px, 1vw, 18px);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+  color: #bddeea;
+}
+
+/* Fine registration marks echo the corners of the architectural drawings. */
+.cta {
+  position: relative;
+}
+.cta::before,
+.cta::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  width: 10px;
+  height: 10px;
+  opacity: 0;
+  border: 0 solid var(--key);
+}
+.cta::before {
+  top: -5px;
+  left: -5px;
+  border-width: 1px 0 0 1px;
+}
+.cta::after {
+  bottom: -5px;
+  right: -5px;
+  border-width: 0 1px 1px 0;
+}
+#main-nav a:focus-visible::after,
+.line-link:focus-visible::after {
+  transform: scaleX(1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .cta:hover::before,
+  .cta:hover::after {
+    opacity: 1;
+  }
+  .thumbs button:hover img {
+    transform: scale(1.055);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cta::before,
+  .cta::after {
+    transition:
+      opacity 0.3s,
+      transform 0.46s var(--ease);
+  }
+  .cta::before {
+    transform: translate(8px, 8px);
+  }
+  .cta::after {
+    transform: translate(-8px, -8px);
+  }
+  :is(.circle, .cta, .line-link, .mode) .icon {
+    transition: transform 0.45s var(--ease);
+  }
+  #main-nav a:not([aria-current])::after,
+  .line-link::after {
+    transform-origin: right;
+  }
+  #main-nav a:is(:hover, :focus-visible)::after,
+  .line-link:is(:hover, :focus-visible)::after {
+    transform-origin: left;
+  }
+  .cta:not(:disabled):active,
+  .circle:not(:disabled):active,
+  .project-pick:active,
+  .ratings-link:active {
+    transform: scale(0.97);
+    transition-duration: 0.09s;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cta:hover::before,
+  .cta:hover::after {
+    transform: none;
+  }
+  .circle:hover:not(:disabled) .i-left {
+    transform: translateX(-3px);
+  }
+  .circle:hover:not(:disabled) .i-right,
+  .cta:hover .i-step {
+    transform: translateX(3px);
+  }
+  .line-link:hover .i-out {
+    transform: translate(2px, -2px);
+  }
+  .circle:hover .i-exit,
+  .cta:hover .i-grid {
+    transform: rotate(90deg);
+  }
+  .mode:hover .i-layers {
+    transform: translateY(-2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta:hover {
+    transform: none;
+  }
+}

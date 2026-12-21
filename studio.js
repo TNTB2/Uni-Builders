@@ -113,6 +113,54 @@
     tall();
   }
   const facade = $('.facade');
+  // Projected clearances in the existing 700 × 620 drawing, at 23.6 SVG units per metre.
+  // Close each void to make the assembled house. Keep its midpoint fixed as the roof lifts.
+  const drawStructure = (() => {
+    const svg = $('#process .axon svg');
+    if (!svg) return () => {};
+    const index = panels.indexOf(svg.closest('.scene'));
+    const levels = all('.axon-layer', svg);
+    if (index < 0 || levels.length !== 4) return () => {};
+    const guides = levels[0].previousElementSibling;
+    const dimensions = levels[3].nextElementSibling;
+    const short = matchMedia('(orientation: landscape) and (max-height: 610px)');
+    const edges = [
+      'M59 466 461.5 578 640.6 452.6',
+      'M90 419.5 455.5 521.2 607.1 415',
+      'M79.3 299.8 458.1 405.2 617.6 293.5',
+      'M76.1 152.2 455.3 257.8 619.6 142.8',
+    ].map((d, i) => {
+      const path = document.createElementNS(svg.namespaceURI, 'path');
+      path.setAttribute('d', d);
+      path.setAttribute('pathLength', '1');
+      path.setAttribute('class', 'edge-trace');
+      levels[i].append(path);
+      return path;
+    });
+    const ease = (t) => t * t * (3 - 2 * t);
+    const phase = (x, start, end) => ease(limit((x - start) / (end - start), 0, 1));
+    let previous;
+    return (x) => {
+      // The drawing sits on the left on landscape phones, on the right on desktop.
+      const distance = x - index;
+      const range = distance < 0 !== short.matches ? 0.58 : 0.84;
+      const p = reduce.matches ? 1 : Math.max(0, 1 - Math.abs(distance) / range);
+      if (previous === p) return;
+      previous = p;
+      const base = 39.648 * (1 - phase(p, 0.17, 1));
+      const storey = 44.368 * (1 - phase(p, 0.08, 0.95));
+      const roof = 67.26 * (1 - phase(p, 0, 0.88));
+      const middle = (base + storey + roof) / 2;
+      const offsets = [-middle, base - middle, middle - roof, middle];
+      levels.forEach((level, i) => {
+        level.style.transform = p === 1 ? 'none' : 'translateY(' + offsets[i] + 'px)';
+        edges[i].style.strokeDashoffset = 0.27 - 1.31 * phase(p, 0.06 * i, 0.82 + 0.06 * i);
+      });
+      guides.style.opacity = 0.8 * phase(p, 0.38, 0.93);
+      dimensions.style.opacity = 0.94 * phase(p, 0.76, 1);
+    };
+  })();
+
   let firstVisible, lastVisible;
   function reveal(x) {
     const first = Math.floor(x + 0.02),
@@ -127,10 +175,11 @@
     const x = limit(left / width, 0, panels.length - 1);
     activate(Math.round(x));
     reveal(x);
+    drawStructure(x);
     if (home && x <= 1 && !reduce.matches) {
       facade.style.translate = Math.max(0, left) * 0.23 + 'px 0';
       home.classList.toggle('scrolling', x > 0);
-      facade.style.setProperty('--reveal', 100 - x * 70 + '%');
+      facade.style.setProperty('--reveal', 100 - x * (2 - x) * 74 + '%');
     }
   }
   function syncAddress() {
@@ -532,6 +581,7 @@
     watchIndex = (i + photos.length) % photos.length;
     const photo = photos[watchIndex],
       main = $('[data-large-photo]');
+    $('.gallery-position', box).textContent = watchIndex + 1 + ' / ' + photos.length;
     main.src = photo.src;
     main.alt = photo.alt;
     $('#photo-title').textContent = $('.picture-tag', photo.parentNode).textContent;
