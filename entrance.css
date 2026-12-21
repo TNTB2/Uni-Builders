@@ -1,0 +1,237 @@
+/* Three-second architectural logo sequence. All artwork uses the original brand proportions. */
+#brand-intro {
+  --ink-cyan: #76e8ff;
+  --duration: 3s;
+  display: grid;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  place-items: center;
+  cursor: pointer;
+  color: white;
+  background: none;
+  touch-action: manipulation;
+}
+#brand-intro[hidden] {
+  display: none;
+}
+.intro-active .mast .brand {
+  opacity: 0;
+}
+.intro-active:not(.intro-departing) #home .copy > * {
+  animation: none !important;
+}
+.intro-paper,
+.intro-paper::before,
+.intro-paper::after {
+  position: absolute;
+  content: '';
+  inset: 0;
+}
+.intro-paper {
+  background: radial-gradient(ellipse at 50% 46%, #103f57 0%, #092c43 40%, #051b2e 90%);
+  animation: ub-uncover var(--duration) both;
+}
+.intro-paper::before {
+  --grid: min(9vw, 8svh, 82px);
+  --thin: rgba(97, 209, 245, 0.068);
+  --bold: rgba(110, 213, 250, 0.125);
+  background-image:
+    linear-gradient(90deg, var(--bold) 1px, transparent 1px),
+    linear-gradient(var(--bold) 1px, transparent 1px),
+    linear-gradient(90deg, var(--thin) 1px, transparent 1px),
+    linear-gradient(var(--thin) 1px, transparent 1px);
+  background-size:
+    var(--grid) var(--grid),
+    var(--grid) var(--grid),
+    calc(var(--grid) / 4) calc(var(--grid) / 4),
+    calc(var(--grid) / 4) calc(var(--grid) / 4);
+  background-position: center;
+  mask-image: radial-gradient(ellipse at 50% 50%, #000 10%, transparent 85%);
+  animation: ub-grid var(--duration) both;
+}
+.intro-paper::after {
+  height: 2px;
+  top: auto;
+  background: var(--ink-cyan);
+  transform-origin: left;
+  animation: ub-pace var(--duration) linear both;
+}
+.intro-mark {
+  display: block;
+  position: relative;
+  width: min(70vw, clamp(315px, 30vw, 565px), 74svh);
+  aspect-ratio: 2064/1193;
+  transform-origin: center;
+  animation: ub-dock var(--duration) both;
+}
+.intro-mark svg,
+.intro-mark img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.intro-mark svg {
+  overflow: visible;
+}
+.intro-rules {
+  stroke: var(--ink-cyan);
+  stroke-width: 3.5;
+  animation: ub-guides var(--duration) both;
+}
+.intro-cuts {
+  stroke-width: 7;
+  stroke: #dcfaff;
+}
+.intro-rules [pathLength],
+.intro-outline path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ub-trace 0.85s cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+.intro-rules [pathLength] {
+  animation-duration: 0.49s;
+}
+.intro-outline {
+  stroke: var(--ink-cyan);
+  stroke-width: 10;
+  animation: ub-outline var(--duration) both;
+}
+.intro-outline path:nth-child(1) {
+  animation-delay: 0.09s;
+}
+.intro-outline path:nth-child(2) {
+  animation-delay: 0.22s;
+}
+.intro-outline path:nth-child(3) {
+  animation-delay: 0.29s;
+}
+.intro-outline path:nth-child(4) {
+  animation-delay: 0.36s;
+  animation-duration: 0.63s;
+}
+.intro-ink {
+  filter: brightness(0) invert(1);
+  animation: ub-ink var(--duration) both;
+}
+.intro-signature {
+  animation: ub-sign var(--duration) both;
+}
+
+@keyframes ub-trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ub-grid {
+  0% {
+    opacity: 0.4;
+    transform: scale(1.06);
+  }
+  52% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  79%,
+  100% {
+    opacity: 0.38;
+    transform: none;
+  }
+}
+@keyframes ub-guides {
+  0% {
+    opacity: 0;
+  }
+  12%,
+  33% {
+    opacity: 0.54;
+  }
+  59%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes ub-outline {
+  0%,
+  31% {
+    opacity: 1;
+  }
+  43%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes ub-ink {
+  0%,
+  25% {
+    clip-path: inset(0 0 100% 0);
+  }
+  38% {
+    clip-path: inset(0 0 49% 0);
+  }
+  51%,
+  100% {
+    clip-path: inset(0 0 11% 0);
+  }
+}
+@keyframes ub-sign {
+  0%,
+  42% {
+    clip-path: inset(89% 100% 0 0);
+  }
+  57%,
+  69% {
+    clip-path: inset(89% 0 0 0);
+    filter: none;
+  }
+  87%,
+  100% {
+    clip-path: inset(89% 0 0 0);
+    filter: brightness(0) invert(1);
+  }
+}
+@keyframes ub-dock {
+  0%,
+  73% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.67, 0.01, 0.17, 1);
+  }
+  100% {
+    transform: translate(var(--land-x, 0px), var(--land-y, 0px)) scale(var(--land-scale, 1));
+  }
+}
+@keyframes ub-uncover {
+  0%,
+  81% {
+    clip-path: inset(0);
+    animation-timing-function: cubic-bezier(0.67, 0.01, 0.17, 1);
+  }
+  100% {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+@keyframes ub-pace {
+  0% {
+    transform: scaleX(0);
+  }
+  81%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce), print {
+  #brand-intro {
+    display: none;
+  }
+  .intro-active .mast .brand {
+    opacity: 1;
+  }
+}
