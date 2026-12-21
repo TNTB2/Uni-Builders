@@ -1,0 +1,3 @@
+# Keep the retired demo URL from being recreated from its README.
+exclude:
+  - UNI-Builders/README.md
