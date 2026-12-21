@@ -1,7 +1,10 @@
 /* Four-second architectural logo sequence. All artwork uses the original brand proportions. */
-#brand-intro {
+.intro-active .mast {
   --ink-cyan: #76e8ff;
   --duration: 4s;
+  z-index: 100;
+}
+#brand-intro {
   display: grid;
   position: fixed;
   inset: 0;
@@ -19,7 +22,9 @@
   display: none;
 }
 .intro-active .mast .brand {
-  opacity: 0;
+  position: relative;
+  z-index: 101;
+  pointer-events: none;
 }
 .intro-active:not(.intro-departing) #home .copy > * {
   animation: none !important;
@@ -66,23 +71,25 @@
   width: min(70vw, clamp(315px, 30vw, 565px), 74svh);
   aspect-ratio: 2064/1193;
 }
+/* Keep the real header image in flow. Only the starting pose is transformed. */
 .intro-mark {
   display: block;
-  position: absolute;
-  inset: 0;
-  will-change: transform;
-  transform-origin: center;
-  animation: ub-dock var(--duration) both;
+  position: relative;
 }
-.intro-mark svg,
-.intro-mark img {
+.intro-active .intro-mark {
+  transform-origin: 0 0;
+  animation: ub-dock 1.5s cubic-bezier(0.42, 0, 0.27, 1) 1.9s backwards;
+}
+.intro-active .intro-draft,
+.intro-active .intro-draft svg,
+.intro-active .intro-draft .intro-signature {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
 }
-.intro-mark svg {
+.intro-draft svg {
   overflow: visible;
 }
 .intro-rules {
@@ -121,11 +128,11 @@
   animation-delay: 0.36s;
   animation-duration: 0.63s;
 }
-.intro-ink {
-  filter: brightness(0) invert(1);
+.intro-active .intro-ink {
   animation: ub-ink var(--duration) both;
 }
-.intro-signature {
+.intro-active .brand .intro-signature {
+  transition: none;
   animation: ub-sign var(--duration) both;
 }
 
@@ -184,45 +191,53 @@
     clip-path: inset(0 0 49% 0);
   }
   38.25%,
-  100% {
+  81.99% {
     clip-path: inset(0 0 11% 0);
+  }
+  82%,
+  100% {
+    clip-path: none;
   }
 }
 @keyframes ub-sign {
   0%,
   31.5% {
     clip-path: inset(89% 100% 0 0);
+    filter: none;
   }
   42.75%,
-  54% {
+  48% {
     clip-path: inset(89% 0 0 0);
     filter: none;
   }
-  84%,
-  100% {
+  80%,
+  81.99% {
     clip-path: inset(89% 0 0 0);
     filter: brightness(4);
+    opacity: 1;
+  }
+  82%,
+  100% {
+    opacity: 0;
+    clip-path: inset(89% 0 0 0);
   }
 }
-/* Let the mark settle over the real header for the last 160ms before swapping. */
+/* Finish at 3.4 seconds, before the background starts to open. */
 @keyframes ub-dock {
-  0%,
-  54% {
-    transform: translate3d(0, 0, 0) scale(1, 1);
-    animation-timing-function: cubic-bezier(0.42, 0, 0.27, 1);
+  from {
+    transform: translate3d(var(--start-x), var(--start-y), 0) scale(var(--start-sx), var(--start-sy));
   }
-  96%,
-  100% {
-    transform: translate3d(var(--land-x), var(--land-y), 0) scale(var(--land-sx), var(--land-sy));
+  to {
+    transform: none;
   }
 }
 @keyframes ub-uncover {
   0%,
-  75% {
+  86% {
     clip-path: inset(0);
     animation-timing-function: cubic-bezier(0.49, 0, 0.23, 1);
   }
-  96%,
+  99%,
   100% {
     clip-path: inset(0 0 0 100%);
   }
@@ -231,7 +246,7 @@
   0% {
     transform: scaleX(0);
   }
-  75%,
+  86%,
   100% {
     transform: scaleX(1);
   }
@@ -240,7 +255,7 @@
   #brand-intro {
     display: none;
   }
-  .intro-active .mast .brand {
-    opacity: 1;
+  .intro-active .intro-draft {
+    display: none !important;
   }
 }
