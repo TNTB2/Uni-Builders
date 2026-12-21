@@ -1,7 +1,7 @@
-/* Three-second architectural logo sequence. All artwork uses the original brand proportions. */
+/* Four-second architectural logo sequence. All artwork uses the original brand proportions. */
 #brand-intro {
   --ink-cyan: #76e8ff;
-  --duration: 3s;
+  --duration: 4s;
   display: grid;
   position: fixed;
   inset: 0;
@@ -60,11 +60,17 @@
   transform-origin: left;
   animation: ub-pace var(--duration) linear both;
 }
-.intro-mark {
+.intro-origin {
   display: block;
   position: relative;
   width: min(70vw, clamp(315px, 30vw, 565px), 74svh);
   aspect-ratio: 2064/1193;
+}
+.intro-mark {
+  display: block;
+  position: absolute;
+  inset: 0;
+  will-change: transform;
   transform-origin: center;
   animation: ub-dock var(--duration) both;
 }
@@ -136,11 +142,11 @@
     opacity: 0.4;
     transform: scale(1.06);
   }
-  52% {
+  39% {
     opacity: 1;
     transform: scale(1);
   }
-  79%,
+  59.25%,
   100% {
     opacity: 0.38;
     transform: none;
@@ -150,70 +156,73 @@
   0% {
     opacity: 0;
   }
-  12%,
-  33% {
+  9%,
+  24.75% {
     opacity: 0.54;
   }
-  59%,
+  44.25%,
   100% {
     opacity: 0;
   }
 }
 @keyframes ub-outline {
   0%,
-  31% {
+  23.25% {
     opacity: 1;
   }
-  43%,
+  32.25%,
   100% {
     opacity: 0;
   }
 }
 @keyframes ub-ink {
   0%,
-  25% {
+  18.75% {
     clip-path: inset(0 0 100% 0);
   }
-  38% {
+  28.5% {
     clip-path: inset(0 0 49% 0);
   }
-  51%,
+  38.25%,
   100% {
     clip-path: inset(0 0 11% 0);
   }
 }
 @keyframes ub-sign {
   0%,
-  42% {
+  31.5% {
     clip-path: inset(89% 100% 0 0);
   }
-  57%,
-  69% {
+  42.75%,
+  54% {
     clip-path: inset(89% 0 0 0);
     filter: none;
   }
-  87%,
+  84%,
   100% {
     clip-path: inset(89% 0 0 0);
-    filter: brightness(0) invert(1);
+    filter: brightness(4);
   }
 }
+/* Let the mark settle over the real header for the last 160ms before swapping. */
 @keyframes ub-dock {
   0%,
-  73% {
-    transform: none;
-    animation-timing-function: cubic-bezier(0.67, 0.01, 0.17, 1);
+  54% {
+    transform: translate3d(0, 0, 0) scale(1, 1);
+    animation-timing-function: cubic-bezier(0.42, 0, 0.27, 1);
   }
+  96%,
   100% {
-    transform: translate(var(--land-x, 0px), var(--land-y, 0px)) scale(var(--land-scale, 1));
+    transform: translate3d(var(--land-x), var(--land-y), 0) scale(var(--land-sx), var(--land-sy));
   }
 }
 @keyframes ub-uncover {
   0%,
-  81% {
+  75% {
     clip-path: inset(0);
-    animation-timing-function: cubic-bezier(0.67, 0.01, 0.17, 1);
+    animation-timing-function: cubic-bezier(0.49, 0, 0.23, 1);
   }
+  96%,
   100% {
     clip-path: inset(0 0 0 100%);
   }
@@ -222,7 +231,7 @@
   0% {
     transform: scaleX(0);
   }
-  81%,
+  75%,
   100% {
     transform: scaleX(1);
   }
