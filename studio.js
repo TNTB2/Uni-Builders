@@ -33,9 +33,21 @@
     if (current >= 0)
       body.classList.toggle('tall', panels[current].scrollHeight > panels[current].clientHeight + 3);
   }
+  const officeMap = $('.office-map');
+  const mapPointer = matchMedia('(hover: hover) and (pointer: fine)');
+  if (officeMap) {
+    // A scrolling visitor can pass through Areas without the iframe taking over the wheel.
+    // Moving the mouse over the map, or tabbing into it, restores native map controls.
+    const unlock = () => officeMap.classList.remove('passing');
+    officeMap.parentElement.addEventListener('pointermove', (e) => {
+      if (!busy && e.pointerType === 'mouse') unlock();
+    });
+    officeMap.addEventListener('focus', unlock);
+  }
   function activate(index) {
     if (index === current) return;
     current = index;
+    if (officeMap && panels[index].id !== 'areas') officeMap.classList.remove('passing');
     const panel = panels[index],
       dark = panel.classList.contains('dark');
     body.classList.toggle('tone-dark', dark);
@@ -285,7 +297,12 @@
       accumulated = 0;
       lastDirection = dir;
       blockUntil = now + (reduce.matches ? 250 : 730);
-      if (current + dir >= 0 && current + dir < panels.length) jump(current + dir);
+      if (current + dir >= 0 && current + dir < panels.length) {
+        if (officeMap && panels[current + dir].contains(officeMap) && mapPointer.matches) {
+          officeMap.classList.add('passing');
+        }
+        jump(current + dir);
+      }
     },
     { passive: false },
   );
@@ -424,15 +441,6 @@
           pane.scrollTop += Math.min(bounds.bottom - bottom, bounds.top - mast.offsetHeight - 14);
       });
     });
-  });
-  $('[data-map]')?.addEventListener('click', () => {
-    const target = $('.map-image');
-    target.replaceChildren($('#map-source').content.cloneNode(true));
-    $('.map-copy').hidden = true;
-    target.classList.add('map-loaded');
-    const pane = target.closest('.scene');
-    if (pane.scrollHeight > pane.clientHeight + 2) pane.scrollTop = pane.scrollHeight;
-    $('iframe', target).focus({ preventScroll: true });
   });
   const photos = all('#album [data-photo] img');
   function setPhoto(i) {

@@ -771,14 +771,12 @@ details[open] summary :is(.icon, span) {
   position: relative;
 }
 .plate,
-.framing,
-.map-image {
+.framing {
   position: absolute;
   inset: 0;
   overflow: hidden;
 }
 .plate img,
-.map-image img,
 .wall img,
 .thumbs img {
   width: 100%;
@@ -837,8 +835,6 @@ details[open] summary :is(.icon, span) {
 .work-heading,
 .bar,
 .photo-foot,
-.map-copy,
-.map-links,
 .credit {
   display: flex;
   align-items: center;
@@ -881,8 +877,7 @@ details[open] summary :is(.icon, span) {
   grid-row: span 2;
 }
 .wall button:after,
-.thumbs button:after,
-.map-image:after {
+.thumbs button:after {
   content: '';
   position: absolute;
   inset: 0;
@@ -1016,52 +1011,69 @@ details[open] summary :is(.icon, span) {
   font-weight: 690;
 }
 .location-visual {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
   background: var(--ocean);
   color: white;
 }
-.map-image img {
-  object-position: center 40%;
+.office-map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border: none;
+  background: #e8edeb;
 }
-.map-image:after {
-  background: linear-gradient(0deg, #081e2d 0%, #081e2d94 28%, transparent 67%);
-}
-.map-copy,
-.map-links {
-  position: relative;
-  padding: 0 5%;
-}
-.map-copy .i-marker {
-  color: var(--blue);
-  width: 33px;
-  height: 33px;
-}
-.map-copy span {
-  flex: 1;
-  font-size: clamp(14px, 1.08vw, 22px);
-}
-.map-copy .cta {
-  background: white;
-  color: var(--ink);
+.office-map.passing,
+.in-motion .office-map {
+  pointer-events: none;
 }
 .map-links {
-  margin: 3svh 5% 0;
-  padding: 2.4svh 0;
-  border-top: 1px solid #ffffff44;
-  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px clamp(14px, 1.55vw, 30px);
+  gap: 10px;
+  line-height: 1.42;
+  font-size: clamp(12px, 0.94vw, 17px);
   font-weight: 650;
+}
+.map-links a {
+  display: flex;
+  gap: 0.65em;
+  min-height: 44px;
+  align-items: center;
+  white-space: nowrap;
 }
 .map-links a:hover {
   color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
-.location-visual iframe {
-  border: none;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+.map-links a:focus-visible {
+  outline-color: var(--blue);
+  outline-offset: 1px;
+}
+.map-links .map-address {
+  margin-right: auto;
+  font-weight: 570;
+}
+.map-address .i-marker {
+  width: 1.75em;
+  height: 1.75em;
+  color: var(--blue);
+}
+.map-address span:last-child {
+  display: none;
+}
+.map-links .map-directions {
+  color: var(--blue);
+  gap: 5px;
+  margin-right: clamp(8px, 1.2vw, 24px);
+}
+.map-directions .icon {
+  width: 1.14em;
+  height: 1.14em;
 }
 .faq-grid {
   grid-template-columns: 37% 57%;
@@ -1501,8 +1513,7 @@ dialog[open] {
     animation-delay: 260ms;
   }
   .showing .wall button:before,
-  .showing .project-window:before,
-  .showing .map-image:not(.map-loaded):before {
+  .showing .project-window:before {
     content: '';
     position: absolute;
     inset: -1px;
@@ -1522,9 +1533,8 @@ dialog[open] {
     animation-delay: 0.14s;
   }
 
-  .showing .location-visual .map-copy,
-  .showing .location-visual .map-links {
-    animation: wake 0.82s 0.16s var(--ease) both;
+  .showing .location-visual {
+    animation: arrive 0.58s var(--ease) both;
   }
   .showing details[open] > :not(summary) {
     animation: arrive 0.42s var(--ease);
@@ -1556,16 +1566,21 @@ dialog[open] {
   .contact-grid {
     grid-template-columns: 40% 55%;
   }
-  .map-copy {
-    gap: 10px;
-    flex-wrap: wrap;
+  .map-links {
+    padding: 4px 14px;
+    gap: 8px;
   }
-  .map-copy .cta {
-    padding: 10px 14px;
-    min-height: 42px;
+  .map-links .map-directions {
+    margin: 0;
   }
-  .map-copy .i-marker {
+  .map-address span:first-of-type {
     display: none;
+  }
+  .map-address span:last-child {
+    display: inline;
+  }
+  .map-links .map-address {
+    margin-right: 0;
   }
   .steps p {
     font-size: 14px;
@@ -1865,16 +1880,16 @@ dialog[open] {
     margin-top: 17px;
     padding-top: 18px;
   }
-  .map-copy .cta {
+  .map-links {
+    padding: 0 12px;
     font-size: 12px;
   }
-  .map-copy span {
-    font-size: 13px;
+  .map-address .i-marker {
+    height: 16px;
+    width: 16px;
   }
-  .map-links {
-    font-size: 11px;
-    margin-top: 16px;
-    padding-block: 13px;
+  .map-links .map-address {
+    gap: 4px;
   }
   .location-grid {
     gap: 26px;
@@ -2273,12 +2288,6 @@ dialog[open] {
 [hidden] {
   display: none !important;
 }
-.map-image.map-loaded {
-  bottom: 60px;
-}
-.map-loaded:after {
-  display: none;
-}
 .hero h1 {
   word-spacing: 0.046em;
   letter-spacing: -0.048em;
@@ -2368,10 +2377,14 @@ dialog[open] {
   }
   .location-grid {
     gap: 16px;
+    min-height: calc(100svh - var(--mast) - var(--rail) - 5svh);
+    grid-template-rows: auto minmax(240px, 1fr);
   }
   .location-visual {
-    height: clamp(156px, min(25svh, 49vw), 320px);
+    height: 100%;
+    align-self: stretch;
   }
+
   .home-page .faq summary {
     padding-block: 10px;
   }
@@ -2533,12 +2546,13 @@ dialog[open] {
   .location-grid .intro {
     font-size: 14px;
   }
-  .location-grid .address,
-  .map-copy span {
-    font-size: 12px;
+  .map-links {
+    padding: 0 8px;
+    gap: 4px;
+    font-size: 11px;
   }
-  .location-grid .map-copy {
-    gap: 5px;
+  .map-links .icon {
+    display: none;
   }
   .form-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2601,8 +2615,16 @@ dialog[open] {
     font-size: 32px;
   }
 }
-.location-visual:has(iframe) {
-  min-height: 310px;
+@media (max-width: 385px) {
+  .map-links .i-marker {
+    display: none;
+  }
+}
+@media (min-width: 761px) and (max-width: 920px) and (orientation: landscape) {
+  .map-links {
+    padding: 0 9px;
+    font-size: 11px;
+  }
 }
 @media (max-width: 760px) and (max-height: 735px) and (orientation: portrait) {
   :root {
@@ -2640,27 +2662,6 @@ dialog[open] {
   }
   .service summary {
     padding-block: 10px;
-  }
-  .location-grid {
-    gap: 12px;
-  }
-  .location-grid h2 {
-    font-size: 32px;
-  }
-  .location-grid .intro {
-    font-size: 14px;
-  }
-  .area-list {
-    gap: 6px;
-    margin-top: 10px;
-    padding-top: 10px;
-  }
-  .location-grid .line-link {
-    margin-top: 8px;
-  }
-  .location-visual {
-    height: 23svh;
-    min-height: 132px;
   }
   .home-page .faq summary {
     font-size: 14px;
@@ -2707,6 +2708,18 @@ dialog[open] {
   }
 }
 @media (min-width: 640px) and (max-height: 530px) and (orientation: landscape) {
+  .location-grid {
+    min-height: 0;
+    grid-template-rows: auto;
+  }
+  .map-links {
+    padding: 0 8px;
+    font-size: 11px;
+    gap: 5px;
+  }
+  .map-links .icon {
+    display: none;
+  }
   .project-window,
   .service-layout .project-window,
   .location-visual {
@@ -2797,5 +2810,51 @@ dialog[open] {
   }
   .service summary {
     padding-block: 1.5svh;
+  }
+}
+
+@media (max-width: 760px) and (max-height: 865px) and (orientation: portrait) {
+  .location-grid {
+    gap: 12px;
+    grid-template-rows: auto minmax(224px, 1fr);
+  }
+  .location-grid h2 {
+    font-size: clamp(26px, 7.75vw, 35px);
+  }
+  .location-grid .kicker {
+    margin-bottom: 10px;
+  }
+  .location-grid .intro {
+    margin-top: 10px;
+  }
+  .location-grid .line-link {
+    margin-top: 8px;
+  }
+  .location-grid .area-list {
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+}
+@media (max-width: 760px) and (max-height: 735px) and (orientation: portrait) {
+  .location-grid {
+    min-height: calc(100svh - var(--mast) - var(--rail) - 26px);
+  }
+  .location-grid h2 {
+    font-size: clamp(26px, 7.55vw, 34px);
+  }
+  .location-grid .kicker {
+    margin-bottom: 8px;
+  }
+  .location-grid .intro {
+    font-size: 14px;
+    margin-top: 8px;
+  }
+  .location-grid .area-list {
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+  .location-grid .line-link {
+    margin-top: 4px;
   }
 }
