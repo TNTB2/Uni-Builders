@@ -10,6 +10,7 @@
     toggle = $('.menu-toggle'),
     body = document.body;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)'),
+    touchPointer = matchMedia('(pointer: coarse)'),
     home = $('#home'),
     mode = $('.mode');
   const certificate = $('#certificate'),
@@ -24,7 +25,10 @@
   const opened = () => $('dialog[open]');
   let current = -1,
     frame = 0,
-    busy = false,
+    finishMotion = null,
+    trackWidth = 0,
+    pendingAddress = false,
+    scrollTimer,
     generation = 0,
     resizeFrame,
     watchIndex = 0;
@@ -35,19 +39,44 @@
   }
   const officeMap = $('.office-map');
   const mapPointer = matchMedia('(hover: hover) and (pointer: fine)');
+  const mapTouch = matchMedia('(pointer: coarse), (hover: none)');
+  let mapButton;
+  function setMapActive(active) {
+    mapButton.hidden = !mapTouch.matches;
+    mapButton.textContent = active ? 'Done' : 'Explore map';
+    mapButton.setAttribute('aria-pressed', String(active));
+    officeMap.parentElement.classList.toggle('map-touch-active', active);
+    officeMap.inert = mapTouch.matches && !active;
+  }
+  function lockMap() {
+    if (mapButton?.getAttribute('aria-pressed') === 'true') setMapActive(false);
+  }
   if (officeMap) {
+    // Keep swipes on the page until a touch visitor chooses to explore the map.
+    mapButton = document.createElement('button');
+    mapButton.type = 'button';
+    mapButton.className = 'map-touch-toggle';
+    officeMap.id ||= 'office-map';
+    mapButton.setAttribute('aria-controls', officeMap.id);
+    officeMap.before(mapButton);
+    setMapActive(false);
+    mapButton.addEventListener('click', () => setMapActive(officeMap.inert));
+    mapTouch.addEventListener?.('change', () => setMapActive(false));
     // A scrolling visitor can pass through Areas without the iframe taking over the wheel.
     // Moving the mouse over the map, or tabbing into it, restores native map controls.
     const unlock = () => officeMap.classList.remove('passing');
     officeMap.parentElement.addEventListener('pointermove', (e) => {
-      if (!busy && e.pointerType === 'mouse') unlock();
+      if (!finishMotion && e.pointerType === 'mouse') unlock();
     });
     officeMap.addEventListener('focus', unlock);
   }
   function activate(index) {
     if (index === current) return;
     current = index;
-    if (officeMap && panels[index].id !== 'areas') officeMap.classList.remove('passing');
+    if (officeMap && panels[index].id !== 'areas') {
+      lockMap();
+      officeMap.classList.remove('passing');
+    }
     const panel = panels[index],
       dark = panel.classList.contains('dark');
     body.classList.toggle('tone-dark', dark);
@@ -84,17 +113,24 @@
     tall();
   }
   const facade = $('.facade');
+  let firstVisible, lastVisible;
   function reveal(x) {
-    panels.forEach((p, i) => p.classList.toggle('showing', Math.abs(i - x) < 0.98));
+    const first = Math.floor(x + 0.02),
+      last = Math.ceil(x - 0.02);
+    if (first === firstVisible && last === lastVisible) return;
+    firstVisible = first;
+    lastVisible = last;
+    panels.forEach((p, i) => p.classList.toggle('showing', i >= first && i <= last));
   }
-  function draw() {
-    const x = viewport.scrollLeft / pageWidth();
+  function draw(left, width) {
+    if (!width) return;
+    const x = limit(left / width, 0, panels.length - 1);
+    activate(Math.round(x));
     reveal(x);
-    activate(limit(Math.round(x), 0, panels.length - 1));
-    if (home && x < 1.25 && !reduce.matches) {
-      facade.style.translate = x * pageWidth() * 0.23 + 'px 0';
+    if (home && x <= 1 && !reduce.matches) {
+      facade.style.translate = Math.max(0, left) * 0.23 + 'px 0';
       home.classList.toggle('scrolling', x > 0);
-      facade.style.setProperty('--reveal', 100 - Math.max(0, x) * 70 + '%');
+      facade.style.setProperty('--reveal', 100 - x * 70 + '%');
     }
   }
   function syncAddress() {
@@ -105,7 +141,9 @@
   function stop() {
     generation++;
     cancelAnimationFrame(frame);
-    busy = false;
+    finishMotion = null;
+    pendingAddress = false;
+    clearTimeout(scrollTimer);
     viewport.classList.remove('in-motion');
   }
   function jump(i, { instant = false, focus = false, write = true, arrived } = {}) {
@@ -118,8 +156,9 @@
     const stamp = generation;
     const finish = () => {
       if (stamp !== generation) return;
-      viewport.scrollLeft = dest;
-      draw();
+      const width = pageWidth();
+      viewport.scrollLeft = width * i;
+      draw(width * i, width);
       stop();
       if (write) syncAddress();
       if (focus) panels[i].focus({ preventScroll: true });
@@ -134,22 +173,27 @@
     if (Math.abs(distance) > w * 1.2) {
       finish();
       if (panels[i].animate)
-        panels[i].animate([{ opacity: 0.65 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });
+        panels[i].animate([{ opacity: 0.65 }, { opacity: 1 }], {
+          duration: touchPointer.matches ? 220 : 320,
+          easing: 'ease-out',
+        });
       return;
     }
-    busy = true;
+    finishMotion = finish;
     viewport.classList.add('in-motion');
-    const startTime = performance.now();
+    const startTime = performance.now(),
+      duration = touchPointer.matches ? 480 : 730;
     const tick = (now) => {
       if (stamp !== generation) return;
-      const t = limit((now - startTime) / 730, 0, 1);
+      const t = limit((now - startTime) / duration, 0, 1);
       if (t >= 1) {
         finish();
         return;
       }
-      const k = t * t * (3 - 2 * t);
-      viewport.scrollLeft = start + distance * k;
-      draw();
+      const k = t * t * (3 - 2 * t),
+        left = start + distance * k;
+      viewport.scrollLeft = left;
+      draw(left, w);
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
@@ -192,6 +236,7 @@
     }
   }
   function closeMenu() {
+    if (!body.classList.contains('menu-open')) return;
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-label', 'Open navigation');
     body.classList.remove('menu-open');
@@ -206,12 +251,12 @@
     toggle.setAttribute('aria-label', 'Close navigation');
     if (!e.detail) $('a', nav).focus();
   });
-  document.addEventListener('pointerdown', (e) => {
+  function dismissOutside(e) {
     if (!mast.contains(e.target)) closeMenu();
-  });
-  document.addEventListener('focusin', (e) => {
-    if (!mast.contains(e.target)) closeMenu();
-  });
+    if (e.target !== mapButton && e.target !== officeMap) lockMap();
+  }
+  document.addEventListener('pointerdown', dismissOutside);
+  document.addEventListener('focusin', dismissOutside);
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a');
     if (
@@ -271,12 +316,12 @@
       const gap = now - latest;
       latest = now;
       if (
-        busy ||
+        finishMotion ||
         now < blockUntil ||
         (dir === lastDirection && gap < 105 && blockUntil && now - blockUntil < 155 && Math.abs(delta) < 26)
       ) {
         e.preventDefault();
-        if (!busy && gap < 105) blockUntil = now + 105;
+        if (!finishMotion && gap < 105) blockUntil = now + 105;
         return;
       }
       if (!horizontal && canMove(pane, dir)) {
@@ -306,12 +351,10 @@
     },
     { passive: false },
   );
-  let touch = null,
-    scrollTimer;
+  let touch = null;
   viewport.addEventListener(
     'touchstart',
     (e) => {
-      if (busy) stop();
       const p = e.touches[0],
         pane = panels[current];
       touch =
@@ -325,6 +368,17 @@
               down: canMove(pane, 1),
             }
           : null;
+    },
+    { passive: true },
+  );
+  viewport.addEventListener(
+    'touchmove',
+    () => {
+      // A tap can finish the current transition. A drag returns control to native snap.
+      if (!finishMotion) return;
+      stop();
+      pendingAddress = true;
+      queueAddress();
     },
     { passive: true },
   );
@@ -348,22 +402,31 @@
     { passive: true },
   );
   viewport.addEventListener('touchcancel', () => (touch = null));
+  // A slow drag may pass the midpoint long before the browser finishes snapping.
+  function settleAddress() {
+    if (!pendingAddress || finishMotion || Math.abs(viewport.scrollLeft - current * trackWidth) > 2) return;
+    clearTimeout(scrollTimer);
+    pendingAddress = false;
+    syncAddress();
+  }
+  function queueAddress() {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(settleAddress, 140);
+  }
+  viewport.addEventListener('scrollend', settleAddress);
   viewport.addEventListener(
     'scroll',
     () => {
-      if (busy) return;
+      if (finishMotion || pageWidth() !== trackWidth) return;
       const was = current;
-      draw();
-      if (current !== was) {
-        clearTimeout(scrollTimer);
-        scrollTimer = setTimeout(() => {
-          if (!busy && Math.abs(current - viewport.scrollLeft / pageWidth()) < 0.08) syncAddress();
-        }, 350);
-      }
+      draw(viewport.scrollLeft, trackWidth);
+      if (current !== was) pendingAddress = true;
+      if (pendingAddress) queueAddress();
     },
     { passive: true },
   );
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') lockMap();
     if (e.key === 'Escape' && body.classList.contains('menu-open')) {
       closeMenu();
       toggle.focus();
@@ -401,13 +464,34 @@
       });
       return;
     }
-    if (!e.repeat && !busy) jump(current + step, { focus: true });
+    if (!e.repeat && !finishMotion) jump(current + step, { focus: true });
+  });
+  function keepFieldVisible() {
+    const field = document.activeElement,
+      pane = panels[current];
+    if (!touchPointer.matches || !field?.matches('input,select,textarea') || !pane?.contains(field)) return;
+    const bounds = field.getBoundingClientRect(),
+      top = mast.offsetHeight + 10,
+      bottom = viewport.clientHeight - (rail?.offsetHeight || 0) - 10;
+    const offset = Math.min(bounds.top - top, Math.max(0, bounds.bottom - bottom));
+    if (offset) pane.scrollTop += offset;
+  }
+  viewport.addEventListener('focusin', (e) => {
+    if (e.target.matches('input,select,textarea')) requestAnimationFrame(keepFieldVisible);
   });
   window.addEventListener('resize', () => {
     cancelAnimationFrame(resizeFrame);
     resizeFrame = requestAnimationFrame(() => {
       if (innerWidth > 920) closeMenu();
-      jump(current, { instant: true, write: false });
+      // Address-bar or keyboard height changes must not interrupt an in-flight swipe.
+      const width = pageWidth();
+      if (width !== trackWidth) {
+        trackWidth = width;
+        touch = null;
+        if (finishMotion) finishMotion();
+        else jump(current, { instant: true, write: pendingAddress });
+      } else tall();
+      keepFieldVisible();
     });
   });
   mode?.addEventListener('click', () => {
@@ -495,6 +579,7 @@
   });
   all('[data-year]').forEach((e) => (e.textContent = new Date().getFullYear()));
   document.documentElement.classList.add('enhanced');
+  trackWidth = pageWidth();
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   reveal(0);
   activate(0);
@@ -505,6 +590,7 @@
     reduce.addEventListener('change', () => {
       if (facade) facade.style.translate = '';
       home?.classList.remove('scrolling');
-      jump(current, { instant: true, write: false });
+      if (finishMotion) finishMotion();
+      else jump(current, { instant: true, write: pendingAddress });
     });
 })();

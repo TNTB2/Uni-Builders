@@ -22,14 +22,13 @@
   const signal = controller.signal;
   const sizes = new ResizeObserver(align);
   function align() {
-    // Invert the initial offset. The final position always comes from the normal header layout.
+    // Measure the stationary anchor. Size the SVG at its actual display width throughout.
     const start = origin.getBoundingClientRect();
     const end = brand.getBoundingClientRect();
     if (!start.width || !start.height || !end.width || !end.height) return;
     mark.style.setProperty('--start-x', start.left - end.left + 'px');
     mark.style.setProperty('--start-y', start.top - end.top + 'px');
-    mark.style.setProperty('--start-sx', start.width / end.width);
-    mark.style.setProperty('--start-sy', start.height / end.height);
+    mark.style.setProperty('--start-width', start.width + 'px');
   }
   function finish() {
     controller.abort();

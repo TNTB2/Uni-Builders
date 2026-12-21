@@ -71,18 +71,35 @@
   width: min(70vw, clamp(315px, 30vw, 565px), 74svh);
   aspect-ratio: 2064/1193;
 }
-/* Keep the real header image in flow. Only the starting pose is transformed. */
-.intro-mark {
-  display: block;
+/* The header owns the only logo. Lay out vector paths at their display size, never magnify a small layer. */
+.home-page .mast .brand {
   position: relative;
+  aspect-ratio: 2064 / 1193;
+}
+.intro-mark,
+.brand-art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2064 / 1193;
+}
+.intro-mark {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.brand-art .intro-ink > g,
+.brand-art .intro-signature {
+  transition: fill 0.35s;
+}
+.tone-dark .brand-art .intro-ink > g,
+.tone-dark .brand-art .intro-signature {
+  fill: #fff;
 }
 .intro-active .intro-mark {
-  transform-origin: 0 0;
   animation: ub-dock 1.5s cubic-bezier(0.42, 0, 0.27, 1) 1.9s backwards;
 }
 .intro-active .intro-draft,
-.intro-active .intro-draft svg,
-.intro-active .intro-draft .intro-signature {
+.intro-active .intro-draft svg {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -129,11 +146,11 @@
   animation-duration: 0.63s;
 }
 .intro-active .intro-ink {
-  animation: ub-ink var(--duration) both;
+  animation: ub-ink 1.53s backwards;
 }
 .intro-active .brand .intro-signature {
   transition: none;
-  animation: ub-sign var(--duration) both;
+  animation: ub-sign 3.2s backwards;
 }
 
 @keyframes ub-trace {
@@ -184,51 +201,43 @@
 }
 @keyframes ub-ink {
   0%,
-  18.75% {
+  49.0196% {
     clip-path: inset(0 0 100% 0);
   }
-  28.5% {
+  74.5098% {
     clip-path: inset(0 0 49% 0);
   }
-  38.25%,
-  81.99% {
-    clip-path: inset(0 0 11% 0);
-  }
-  82%,
   100% {
-    clip-path: none;
+    clip-path: inset(0);
   }
 }
 @keyframes ub-sign {
   0%,
-  31.5% {
-    clip-path: inset(89% 100% 0 0);
-    filter: none;
+  39.375% {
+    clip-path: inset(0 100% 0 0);
+    fill: #53caf0;
   }
-  42.75%,
-  48% {
-    clip-path: inset(89% 0 0 0);
-    filter: none;
+  53.4375%,
+  60% {
+    clip-path: inset(0);
+    fill: #53caf0;
   }
-  80%,
-  81.99% {
-    clip-path: inset(89% 0 0 0);
-    filter: brightness(4);
-    opacity: 1;
-  }
-  82%,
   100% {
-    opacity: 0;
-    clip-path: inset(89% 0 0 0);
+    clip-path: inset(0);
+    fill: #fff;
   }
 }
-/* Finish at 3.4 seconds, before the background starts to open. */
+/* The original header is at rest before the paper opens. */
 @keyframes ub-dock {
   from {
-    transform: translate3d(var(--start-x), var(--start-y), 0) scale(var(--start-sx), var(--start-sy));
+    left: var(--start-x);
+    top: var(--start-y);
+    width: var(--start-width);
   }
   to {
-    transform: none;
+    left: 0;
+    top: 0;
+    width: 100%;
   }
 }
 @keyframes ub-uncover {
