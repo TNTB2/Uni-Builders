@@ -26,46 +26,48 @@
     {
       category: 'Interior finishes',
       intro:
-        'Two bands of light give this room its character. One frames the bottles behind the bar. The other picks out the uneven face of the tiles below the counter.',
-      alt: 'A dining bar with backlit timber shelving, a pale counter and terracotta tiles.',
+        'Four recesses in a brick wall became a backlit bottle display. Choose Brickwork to see the wall taking shape.',
+      alt: 'Lit bottle racks behind a pale counter, with timber stools and raised brickwork below.',
       details: [
         {
           name: 'Shelves',
           x: 43,
           y: 23,
-          text: 'Upright bottles in the centre break the rhythm of the horizontal racks on either side.',
+          text: 'The two wider recesses hold bottles on their sides. In between, two smaller shelves display them upright.',
         },
         {
           name: 'Counter',
           x: 76,
           y: 54,
-          text: 'The pale counter projects past the tiled face, leaving knee room for the stools and a recess for the strip light.',
+          text: 'The counter projects beyond the brick face. That leaves knee room for diners and hides a strip of light under the edge.',
         },
         {
-          name: 'Tiling',
-          x: 62,
-          y: 82,
-          text: 'The warm colour continues onto the floor. Pale joints trace the staggered pattern between the tiles.',
+          name: 'Brickwork',
+          x: 61,
+          y: 63,
+          src: 'media/Gallery%20Images/Home-BrickWalls.jpg',
+          alt: 'A bricklayer fits the top course above the four openings in the bar wall.',
+          text: 'Timber braces hold the openings in place. Bricks set at different depths cast small shadows when the lights come on.',
         },
       ],
     },
     {
       category: 'Residential construction',
       intro:
-        'Two pitched roofs meet above a sheltered entrance. The red brick gable gives the house a clear face from the street, with the front door set back beside it.',
+        'The garage takes up much of the street frontage. A red brick gable on the other side of the entrance balances its width.',
       alt: 'A single-storey house with a red brick gable, recessed entry and dark garage door.',
       details: [
         {
           name: 'Gable',
           x: 31,
           y: 40,
-          text: 'The roof projects slightly beyond the brickwork. Its shadow draws a fine line along the top of the gable.',
+          text: 'The roof extends just past the brickwork. A narrow strip of shadow follows the pitch of the gable.',
         },
         {
           name: 'Entrance',
           x: 50,
           y: 54,
-          text: 'A short return in the wall creates a sheltered approach. Narrow windows mark the turn towards the door.',
+          text: 'The recessed front door gives visitors a sheltered place to stand. Narrow windows mark the turn towards it.',
         },
         {
           name: 'Garage',
@@ -78,7 +80,7 @@
     {
       category: 'Kitchen installation',
       intro:
-        'Timber-grain cupboards meet black worktops in this kitchen. Explore three views from the installation.',
+        'How do you fit a laundry into a kitchen? Here, one continuous worktop ties the sink and washing machine together.',
       alt: 'A corner of the kitchen with timber-grain wall cupboards above a black counter.',
       details: [
         {
@@ -89,7 +91,7 @@
           name: 'Storage',
           src: 'media/uni-builders/Kitchen1.jpeg',
           alt: 'A glazed cabinet alongside open timber shelves and an under-counter drinks fridge.',
-          text: 'A drinks fridge slips under the counter. Two open shelves connect the wall to the tall glazed cabinet.',
+          text: 'A drinks fridge sits under a separate counter. Open shelves make room for glasses beside the tall cabinet.',
         },
         {
           name: 'Appliances',
@@ -102,7 +104,7 @@
     {
       category: 'Residential construction',
       intro:
-        'The upper floor reaches out over the driveway, making a covered entrance below and a deep terrace above. Slide between the photograph and our drawing to follow the edges of the slabs.',
+        'A single slab forms the terrace upstairs and shelters the entrance below. Drag across the photo to see how the two floors line up.',
       alt: 'A two-storey home at dusk with a deep balcony, broad roof slab and exposed brickwork.',
       drawing: true,
     },
@@ -130,11 +132,16 @@
         ],
         { duration: 260, easing: 'ease-out' },
       );
+    if (note.src && pins.contains(document.activeElement))
+      options.children[index].focus({ preventScroll: true });
+    pins.hidden = Boolean(note.src);
     const source = note.src || prints[section].getAttribute('src');
     if (photo.getAttribute('src') !== source) {
       photo.src = source;
       photo.alt = note.alt || project.alt;
-      study.classList.toggle('upright', Boolean(note.src));
+      study.classList.toggle('upright', Boolean(note.src) && section === 2);
+      if (!reduce.matches)
+        photo.animate([{ opacity: 0.48 }, { opacity: 1 }], { duration: 290, easing: 'ease-out' });
     }
   }
 
@@ -147,6 +154,7 @@
   function showProject(index) {
     section = index;
     preview(index);
+    pins.hidden = false;
     const project = projects[index];
     find('#story-type').textContent = project.category;
     find('#story-title').textContent = picks[index].textContent.trim();
@@ -201,7 +209,13 @@
   });
   cover.addEventListener('click', () => showProject(selected));
   find('[data-story-next]').addEventListener('click', () => showProject((section + 1) % projects.length));
-  discuss.addEventListener('click', () => story.close());
+  discuss.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    const choice = document.querySelector('#project-service');
+    if (choice && !choice.value)
+      choice.value = section === 0 || section === 2 ? 'Renovation or addition' : 'New home construction';
+    story.close();
+  });
   story.addEventListener('keydown', (e) => {
     if (
       e.target === slider ||
@@ -223,6 +237,96 @@
       if (focus) find('[data-story-next]').focus({ preventScroll: true });
     }
   });
+  // Use the same native range for the keyboard, slider and direct scrubbing on the drawing.
+  let scrub = null;
+  function atPoint(e) {
+    const r = study.getBoundingClientRect();
+    slider.value = Math.round(((e.clientX - r.left) / r.width) * 100);
+    compare();
+  }
+  study.addEventListener('pointerdown', (e) => {
+    if (plan.hidden || !e.isPrimary || e.button !== 0 || e.target.closest('button')) return;
+    scrub = e.pointerId;
+    study.setPointerCapture(scrub);
+    atPoint(e);
+  });
+  study.addEventListener('pointermove', (e) => {
+    if (e.pointerId === scrub) atPoint(e);
+  });
+  study.addEventListener('lostpointercapture', () => {
+    scrub = null;
+  });
+  // Keep the full photograph available for inspecting joinery and brickwork at phone sizes.
+  const viewer = document.querySelector('#study-closeup');
+  const frame = viewer.querySelector('.detail-frame');
+  const zoom = viewer.querySelector('.detail-scale');
+  const image = frame.querySelector('img');
+  const zoomLabel = viewer.querySelector('.detail-bottom span');
+  let large = false,
+    drag = null;
+  function resetSize() {
+    if (!viewer.open || !image.naturalWidth) return;
+    const factor = Math.min(frame.clientWidth / image.naturalWidth, frame.clientHeight / image.naturalHeight);
+    const scale = large ? Math.max(1.65, Math.min(3, 1 / factor)) : 1;
+    image.style.width = Math.round(factor * scale * image.naturalWidth) + 'px';
+    image.style.height = Math.round(factor * scale * image.naturalHeight) + 'px';
+    frame.scrollTo(
+      (frame.scrollWidth - frame.clientWidth) / 2,
+      (frame.scrollHeight - frame.clientHeight) / 2,
+    );
+  }
+  function magnify(state, e) {
+    const r = image.getBoundingClientRect();
+    const x = e && r.width ? (e.clientX - r.left) / r.width : 0.5;
+    const y = e && r.height ? (e.clientY - r.top) / r.height : 0.5;
+    large = state;
+    const label = state ? 'Zoom out' : 'Zoom in';
+    zoom.setAttribute('aria-pressed', String(state));
+    zoom.setAttribute('aria-label', label);
+    zoomLabel.textContent = label;
+    viewer.classList.toggle('enlarged', large);
+    resetSize();
+    if (large)
+      frame.scrollTo(
+        image.clientWidth * x - frame.clientWidth / 2,
+        image.clientHeight * y - frame.clientHeight / 2,
+      );
+  }
+  find('.study-expand').addEventListener('click', () => {
+    image.src = photo.src;
+    image.alt = photo.alt;
+    viewer.querySelector('.kicker').textContent = find('#story-title').textContent;
+    viewer.showModal();
+    magnify(false);
+  });
+  image.addEventListener('load', resetSize);
+  image.draggable = false;
+  new ResizeObserver(resetSize).observe(frame);
+  zoom.addEventListener('click', () => magnify(!large));
+  frame.addEventListener('pointerdown', (e) => {
+    if (!large || e.pointerType !== 'mouse' || e.button !== 0) return;
+    frame.setPointerCapture(e.pointerId);
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, startX: frame.scrollLeft, startY: frame.scrollTop };
+  });
+  frame.addEventListener('pointermove', (e) => {
+    if (e.pointerId === drag?.id)
+      frame.scrollTo(drag.startX + drag.x - e.clientX, drag.startY + drag.y - e.clientY);
+  });
+  frame.addEventListener('lostpointercapture', () => {
+    drag = null;
+  });
+  image.addEventListener('click', (e) => {
+    if (!large) magnify(true, e);
+  });
+  viewer.addEventListener('keydown', (e) => {
+    if (!large || e.ctrlKey || e.altKey || e.metaKey) return;
+    const key = { ArrowLeft: [-85, 0], ArrowRight: [85, 0], ArrowUp: [0, -85], ArrowDown: [0, 85] }[e.key];
+    if (key) {
+      e.preventDefault();
+      frame.scrollBy(...key);
+    }
+  });
+
   const reviews = document.querySelector('#reviews');
   work.querySelector('.ratings-link').addEventListener('click', () => {
     reviews.showModal();

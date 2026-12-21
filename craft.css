@@ -1,0 +1,305 @@
+/* A service guide pairs a site photograph with a decision to make before a quote. */
+#scope {
+  background: radial-gradient(ellipse at 25% 42%, #183a50, transparent 68%), #071d2b;
+}
+#scope .inside {
+  padding-block: calc(var(--mast) + 3svh) calc(var(--rail) + 3svh);
+}
+.craft {
+  display: grid;
+  grid-template-columns: 52% 41%;
+  align-items: center;
+  justify-content: space-between;
+}
+.craft-photos {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: #102a39;
+}
+.craft-photos figure {
+  position: relative;
+}
+.craft-photos img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  height: 100%;
+  filter: var(--print-tone, brightness(1.04) contrast(1.06) saturate(0.95));
+}
+.craft-photos figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  color: white;
+  background: linear-gradient(transparent, #02101cf0);
+  padding: clamp(48px, 6vw, 120px) clamp(16px, 2vw, 45px) clamp(14px, 2vw, 40px);
+  font-size: clamp(14px, 1.05vw, 21px);
+  font-weight: 660;
+  line-height: 1.35;
+}
+.craft-photos figcaption::before {
+  content: '';
+  display: inline-block;
+  width: 2.1em;
+  margin: 0 0.9em 0.3em 0;
+  height: 2px;
+  background: var(--key);
+}
+.craft.interactive .craft-photos {
+  height: min(44vw, 100svh - var(--rail) - var(--mast) - 9svh);
+}
+.craft.interactive figure {
+  position: absolute;
+  inset: 0;
+}
+.craft.interactive figure[aria-hidden='true'] {
+  opacity: 0;
+}
+.craft-guide h2 {
+  font-size: clamp(40px, min(5.25vw, 8svh), 108px);
+  max-width: 9em;
+  text-wrap: balance;
+}
+.craft-picks {
+  display: flex;
+  gap: clamp(16px, 2.5vw, 56px);
+  border-bottom: 1px solid var(--line);
+  margin-top: clamp(22px, 3.8svh, 64px);
+}
+.craft-picks button {
+  font-size: clamp(15px, 1.25vw, 24px);
+  font-weight: 700;
+  padding: 14px 0;
+  position: relative;
+}
+.craft-picks button::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: var(--key);
+}
+.craft-picks button:is([aria-pressed='true'], :hover, :focus-visible) {
+  color: var(--key);
+}
+.craft-picks button[aria-pressed='true']::after {
+  transform: scaleX(1);
+}
+.craft-notes {
+  margin-top: clamp(18px, 2.8svh, 44px);
+  font-size: clamp(16px, 1.2vw, 23px);
+  line-height: 1.6;
+  color: #d3e1e6;
+}
+.craft-notes strong {
+  display: block;
+  color: white;
+  margin-top: 1em;
+}
+.craft.interactive strong {
+  display: none;
+}
+.craft.interactive .craft-notes {
+  min-height: 8em;
+}
+.craft-links {
+  display: flex;
+  gap: clamp(20px, 2.4vw, 50px);
+  margin-top: clamp(20px, 3.4svh, 55px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .craft-picks button::after {
+    transition: transform 0.35s var(--ease);
+  }
+  .craft-picks button {
+    transition: color 0.3s;
+  }
+  .craft.interactive figure {
+    transition:
+      opacity 0.46s ease,
+      transform 0.88s var(--ease);
+  }
+  .craft.interactive figure[aria-hidden='true'] {
+    transform: scale(1.035);
+  }
+  .craft.interactive .craft-notes p:not([hidden]) {
+    animation: craft-in 0.32s var(--ease);
+  }
+  .showing .craft-photos {
+    animation: craft-reveal 0.75s var(--ease);
+  }
+  @keyframes craft-in {
+    from {
+      opacity: 0.1;
+      transform: translateY(5px);
+    }
+  }
+  @keyframes craft-reveal {
+    from {
+      clip-path: inset(0 50% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+}
+@media (orientation: portrait) and (max-width: 1050px) {
+  .craft {
+    grid-template-columns: 100%;
+    gap: clamp(13px, 3.4svh, 46px);
+  }
+  .craft.interactive {
+    height: min(135vw + 148px, 100svh - var(--rail) - var(--mast) - 8svh);
+    grid-template-rows: minmax(125px, 1fr) auto;
+  }
+  .craft.interactive .craft-photos {
+    height: 100%;
+  }
+  .craft-guide h2 {
+    font-size: clamp(30px, min(10vw, 6svh), 65px);
+    max-width: none;
+  }
+  .craft-guide .kicker {
+    margin-bottom: 12px;
+  }
+  .craft-picks {
+    margin-top: 1.7svh;
+    gap: 7vw;
+  }
+  .craft-picks button {
+    padding: 12px 0;
+    font-size: clamp(14px, 3.8vw, 22px);
+  }
+  .craft-notes {
+    font-size: clamp(14px, 3.95vw, 22px);
+    line-height: 1.47;
+    margin-top: 1.9svh;
+  }
+  .craft.interactive .craft-notes {
+    min-height: 7.35em;
+  }
+  .craft-links {
+    margin-top: 1.7svh;
+    gap: 8vw;
+  }
+}
+@media (orientation: portrait) and (max-height: 680px) {
+  .craft-guide .kicker {
+    display: none;
+  }
+  .craft {
+    gap: 14px;
+  }
+  .craft.interactive {
+    height: calc(100svh - var(--rail) - var(--mast) - 7svh);
+  }
+  .craft-notes {
+    font-size: 13.5px;
+  }
+  .craft-picks button {
+    padding-block: 10px;
+  }
+}
+@media (orientation: portrait) and (max-height: 550px) {
+  #scope .inside {
+    padding-block: calc(var(--mast) + 7px) calc(var(--rail) + 7px);
+  }
+  .craft.interactive {
+    height: calc(100svh - var(--rail) - var(--mast) - 16px);
+    gap: 9px;
+  }
+  .craft-picks,
+  .craft-notes,
+  .craft-links {
+    margin-top: 5px;
+  }
+  .craft-guide h2 {
+    font-size: 27px;
+  }
+  .craft-notes {
+    font-size: 13px;
+    line-height: 1.38;
+  }
+  .craft.interactive .craft-notes {
+    min-height: 6.9em;
+  }
+}
+@media (orientation: landscape) and (max-width: 1060px), (orientation: landscape) and (max-height: 630px) {
+  .craft {
+    grid-template-columns: 46% 49%;
+  }
+  .craft-guide h2 {
+    max-width: none;
+    font-size: clamp(28px, min(4.8vw, 7.5svh), 48px);
+  }
+  .craft-guide .kicker {
+    margin-bottom: 12px;
+  }
+  .craft-picks {
+    margin-top: 2svh;
+    gap: 3vw;
+  }
+  .craft-picks button {
+    font-size: clamp(13px, 1.8vw, 18px);
+    padding-block: 10px;
+  }
+  .craft-notes {
+    font-size: clamp(13px, 1.72vw, 18px);
+    line-height: 1.44;
+    margin-top: 2svh;
+  }
+  .craft.interactive .craft-notes {
+    min-height: 7.2em;
+  }
+  .craft-links {
+    margin-top: 1.8svh;
+  }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  #scope .inside {
+    padding-block: calc(var(--mast) + 1.6svh) calc(var(--rail) + 1.6svh);
+  }
+  .craft-guide .kicker {
+    display: none;
+  }
+  .craft-picks {
+    margin-top: 1.5svh;
+  }
+  .craft-picks button {
+    padding-block: 7px;
+  }
+  .craft-photos figcaption {
+    padding: 44px 12px 12px;
+    font-size: 12px;
+  }
+  .craft-links .line-link {
+    font-size: 12px;
+  }
+}
+@media (orientation: landscape) and (max-height: 355px) {
+  .craft-guide h2 {
+    font-size: 22px;
+  }
+  .craft-notes {
+    font-size: 12px;
+    line-height: 1.37;
+  }
+  .craft.interactive .craft-notes {
+    min-height: 6.85em;
+  }
+  .craft-picks button {
+    padding-block: 6px;
+  }
+  .craft-links .line-link {
+    padding-block: 5px;
+  }
+  .craft.interactive .craft-photos {
+    height: calc(100svh - var(--rail) - var(--mast) - 6svh);
+  }
+}
+
+.craft-photos img[src$='/brick-pier.jpg'] {
+  object-position: 50% 68%;
+}

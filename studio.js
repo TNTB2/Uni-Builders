@@ -576,22 +576,25 @@
       });
     });
   });
-  const photos = all('#album [data-photo] img');
+  const visiblePhotos = () => all('#album [data-photo]:not([hidden]) img');
   function setPhoto(i) {
+    const photos = visiblePhotos();
+    if (!photos.length) return;
     watchIndex = (i + photos.length) % photos.length;
     const photo = photos[watchIndex],
       main = $('[data-large-photo]');
     $('.gallery-position', box).textContent = watchIndex + 1 + ' / ' + photos.length;
     main.src = photo.src;
     main.alt = photo.alt;
+    box.dispatchEvent(new CustomEvent('photochange', { detail: { photos, index: watchIndex } }));
     $('#photo-title').textContent = $('.picture-tag', photo.parentNode).textContent;
     $('[data-photo-description]').textContent = photo.alt;
     if (!reduce.matches) main.animate([{ opacity: 0.5 }, { opacity: 1 }], { duration: 320 });
   }
-  all('[data-photo]').forEach((b) =>
+  all('#album [data-photo]').forEach((b) =>
     b.addEventListener('click', () => {
-      setPhoto(Number(b.dataset.photo));
-      box.showModal();
+      setPhoto(visiblePhotos().indexOf($('img', b)));
+      if (!box.open) box.showModal();
     }),
   );
   $('[data-gallery]')?.addEventListener('click', () => album.showModal());
